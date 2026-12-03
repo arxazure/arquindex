@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-02T07:59:57.346511+00:00",
+  "generated_at": "2026-12-03T12:38:11.356886+00:00",
   "source": "Live public HTML + sitemap.xml; not Google Search Console",
-  "sitemap_status": "ok",
+  "sitemap_status": "mismatched tag: line 100, column 6",
   "scanned": 1,
   "issues_count": 1,
   "issues": [
@@ -21,8 +21,8 @@
         "Canonical ausente"
       ],
       "status": 200,
-      "final_url": "https://www.arquindex.com.br/",
-      "title": "Arquindex | Digitalização de Documentos, Gestão Documental, LGPD e Databooks em Belo Horizonte | Arquindex",
+      "final_url": "https://www.arquindex.com.br/cgi-sys/suspendedpage.cgi",
+      "title": "Account Suspended",
       "description": "",
       "canonical": ""
     }
