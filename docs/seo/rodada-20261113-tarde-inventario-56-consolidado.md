@@ -133,3 +133,32 @@ O workflow de rede registrou, para os seis nomes, `Name or service not known` em
 - O workflow `publicar-56-subdominios.yml` não foi acionado; seu escopo de 56 raízes é incompatível com uma correção individual não validada.
 - ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Revalidação parcial — lote 3, itens 13–18 (04/12/2026, noite BRT)
+
+**Cobertura desta atualização:** 6/56 hosts. Esta seção não atualiza os outros 50 nomes.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 13 | https://escaneardossiefuncionario.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 14 | https://digitalizacaodepartamentopessoal.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 15 | https://digitalizacaodedocumentosembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 16 | https://guardadocumentalembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 17 | https://gestaodocumentalembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 18 | https://incineracaodedocumentosembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+As três verificações independentes registraram `NameResolutionError`/`ERR_NAME_NOT_RESOLVED` para todos os nomes. Sem DNS, SSL, HTTP, canonical, title, H1, meta description, mobile, robots, sitemap, links internos, conteúdo, CTA e formulários não são avaliáveis como atributos de páginas publicadas.
+
+### Evidências atuais
+
+- Rede/SEO: workflow `.github/workflows/auditoria-inventario56-20261204-noite.yml`; commit `7854a2d59b5a39fec106d4b5c6a6f65ffd4b5a59`; execução [47448647750](https://github.com/arxazure/arquindex/actions/runs/47448647750); job `145444472017`; artefato `15900867265`; digest `sha256:28e405523aa8ad7cae9808223240e062967c9d9fe24135c8e7a13cf27717b42b`.
+- Mobile/desktop: workflow `.github/workflows/validar-mobile-inventario56-20261204-noite.yml`; commit `91fda11d95d1484476fcf7cddda0aaa6ad044b49`; execução [47448653294](https://github.com/arxazure/arquindex/actions/runs/47448653294); job `145444489212`; artefato `15900397906`; digest `sha256:de3c6ebcec418a4e8343806e1ed4f1a2c5e168fc3a1abc357454e616548a1d94`.
+- Canonical renderizada: workflow `.github/workflows/validar-canonical-inventario56-20261204-noite.yml`; commit `e387bf26888b694bf47e68d93f1d5b4b1677c43c`; execução [47448650648](https://github.com/arxazure/arquindex/actions/runs/47448650648); job `145444480224`; artefato `15900357815`; digest `sha256:2085b1e330404c9d595edf77adaf9d84c69275bdba861dc723e61d0d640c5ce9`.
+- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7427372278`.
+
+### Decisão da rodada
+
+- **0 melhorias de produção e 0 uploads:** não há host resolvido nem document root público verificável.
+- **0 alterações de sitemap e 0 submissões:** URLs NXDOMAIN não foram enviadas.
+- **0 peças sociais:** nenhuma URL indisponível foi promovida.
+- ARQ-007 e ARQ-099 permaneceram preservadas.
+
