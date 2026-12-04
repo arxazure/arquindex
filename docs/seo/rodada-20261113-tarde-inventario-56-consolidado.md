@@ -99,3 +99,37 @@ O workflow de rede registrou, para os seis nomes, `Name or service not known` em
 - **0 peças sociais:** não foi promovida URL indisponível.
 - ARQ-007 e ARQ-099 permaneceram preservadas, sem nova publicação ou divulgação.
 
+## Revalidação parcial — lote 2, itens 7–12 (04/12/2026, tarde BRT)
+
+**Cobertura desta atualização:** 6/56 hosts. O resultado abaixo não atualiza os outros 50 nomes.
+
+| Item | URL | DNS/TLS/HTTP | SEO e conversão observáveis | Publicação própria comprovada |
+|---:|---|---|---|---|
+| 7 | https://consultorialgpd.arquindex.com.br/ | NXDOMAIN | Não verificável | Não |
+| 8 | https://adequacaolgpd.arquindex.com.br/ | DNS `177.234.150.42`; TLS 1.3 válido até 27/02/2027; HTTP 200 | Mobile/desktop sem overflow; title e H1 institucionais; canonical para `https://www.arquindex.com.br/`; robots 200; sitemap 200 sem mencionar a URL; WhatsApp presente; 0 formulários | **Não como página própria** |
+| 9 | https://dpoembh.arquindex.com.br/ | NXDOMAIN | Não verificável | Não |
+| 10 | https://canaldedenunciaslgpd.arquindex.com.br/ | NXDOMAIN | Não verificável | Não |
+| 11 | https://ecmembh.arquindex.com.br/ | NXDOMAIN | Não verificável | Não |
+| 12 | https://escanearprontuariomedicoembh.arquindex.com.br/ | NXDOMAIN | Não verificável | Não |
+
+### Divergência fonte × produção no item 8
+
+- Produção renderizada: título `Arquindex | Digitalização de Documentos, Gestão Documental, LGPD e Databooks em Belo Horizonte | Arquindex`; canonical `https://www.arquindex.com.br/`; H1 institucional; 4.588 palavras; 25 artigos; WhatsApp e identidade presentes; nenhum formulário.
+- Fonte no repositório: `seo-regional/56-sites/adequacaolgpd.arquindex.com.br/index.html`, blob `8e54d8a420095b94002777ce63a072c16dc84374`; título `Adequação LGPD em Belo Horizonte | Arquindex`; canonical próprio; WhatsApp presente; nenhum formulário.
+- Interpretação limitada: o host existe e responde, mas o conteúdo público não corresponde ao artefato dedicado e consolida sinais de indexação no domínio principal. Não se afirma publicação própria, indexação, posição ou lead.
+
+### Evidências atuais
+
+- Rede/SEO: workflow `.github/workflows/auditoria-inventario56-20261204-tarde.yml`; commit `b6b9c2fb33442a76e5f1c347ba7d2cebc2041124`; execução [47389415284](https://github.com/arxazure/arquindex/actions/runs/47389415284); job `145238439693`; artefato `15869605480`; digest `sha256:b20513a22e9e70e2a5aa666575554294f44fa1b43a8d42c1cf80613f50ba91f6`.
+- Mobile/desktop: workflow `.github/workflows/validar-mobile-inventario56-20261204-tarde.yml`; commit `fb68131b5f955c8db59539a5011da6c89eabdf62`; execução [47389421451](https://github.com/arxazure/arquindex/actions/runs/47389421451); job `145238458500`; artefato `15868658667`; digest `sha256:eeceb7e4bbcb2ce03e0a63366ad94ba8836f239f1ddec64018f939d8984e572c`.
+- Canonical renderizado: workflow `.github/workflows/validar-canonical-inventario56-20261204-tarde.yml`; commit `135fcecb366f5c61c0970fdc184d32c8736bb2a7`; execução [47389418799](https://github.com/arxazure/arquindex/actions/runs/47389418799); job `145238449534`; artefato `15870220678`; digest `sha256:a880add4b25c7dc9231105c16f3d57551d328c7bdd62a516445bb125677d912f`.
+- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7419312842`.
+
+### Decisão da rodada
+
+- **0 melhorias de produção e 0 uploads:** falta confirmar o document root e um backup individual recuperável antes de substituir o conteúdo.
+- **0 alterações de sitemap e 0 submissões:** o item 8 não foi enviado porque o canonical não é próprio e o sitemap não o lista.
+- **0 peças sociais:** nenhuma URL deste lote foi considerada elegível para divulgação.
+- O workflow `publicar-56-subdominios.yml` não foi acionado; seu escopo de 56 raízes é incompatível com uma correção individual não validada.
+- ARQ-007 e ARQ-099 permaneceram preservadas.
+
