@@ -5,7 +5,7 @@ on:
   push:
     branches: [master]
     paths:
-      - '.github/workflows/validar-canonical-dinamico-20261204-manha-inventario56-lote1.yml'
+      - '.github/workflows/validar-canonical-inventario56-20261204-manha.yml'
 
 permissions:
   contents: read
