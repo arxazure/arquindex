@@ -5,7 +5,7 @@ on:
   push:
     branches: [master]
     paths:
-      - '.github/workflows/auditoria-prioridades-20261204-manha-inventario56-lote1.yml'
+      - '.github/workflows/auditoria-inventario56-20261204-manha.yml'
 
 permissions:
   contents: read
