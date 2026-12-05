@@ -213,3 +213,35 @@ As verificações de rede, Playwright mobile/desktop e canonical renderizada con
 
 Sem DNS, não há SSL, HTTP, canonical, title, H1, meta description, mobile, robots, sitemap, links internos, conteúdo, CTA ou formulário publicamente verificáveis. Foram realizados 0 uploads, 0 submissões e 0 peças sociais. ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Revalidação parcial — itens 27–28 e 33–36 (05/12/2026, noite BRT)
+
+**Cobertura desta atualização:** 6/56 hosts. Seleção feita para completar a faixa contínua 1–36 após a correção de cursor.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 27 | https://escaneardossiefuncionario-betim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 28 | https://digitalizacaodepartamentopessoal-betim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 33 | https://escaneardocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 34 | https://alfrescoemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 35 | https://consultorialgpd-contagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 36 | https://adequacaolgpd-contagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+### Evidências
+
+- Rede/SEO: workflow `.github/workflows/auditoria-inventario56-20261205-noite.yml`; commit `d638d008e7c99f76ba1aa4bf356fa7a4821743f9`; execução [47584126334](https://github.com/arxazure/arquindex/actions/runs/47584126334); job `145875085723`; artefato `15959137801`; digest `sha256:5e3bdeeefeb1ab983b778ce6660cd5cf9f19941d9e3c3e1f5299deeeb853c851`.
+- Mobile/desktop: workflow `.github/workflows/validar-mobile-inventario56-20261205-noite.yml`; commit `a8aa6f72a3309728e2a988791cc249a48ebb4ca9`; execução [47584128136](https://github.com/arxazure/arquindex/actions/runs/47584128136); job `145875091508`; artefato `15958879101`; digest `sha256:05bdfd73766bba31bef10c806f6340f726fdb62e3fd4c67ad4b6e2c258801333`.
+- Canonical renderizada: workflow `.github/workflows/validar-canonical-inventario56-20261205-noite.yml`; commit `22530149be00935514a27afb897162f9af620858`; execução [47584124343](https://github.com/arxazure/arquindex/actions/runs/47584124343); job `145875080093`; artefato `15959975922`; digest `sha256:ee4644613c88ee7f21c2d2f5cd622b245a07d3e11e428355b0b04a5ec14173ca`.
+- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7447832273`.
+
+### Fechamento contínuo atualizado
+
+Após reconciliar o cursor do manifesto, os itens 1–36 possuem evidência atual de 04–05/12/2026:
+
+- **35/36:** NXDOMAIN.
+- **1/36 — `adequacaolgpd.arquindex.com.br`:** DNS, TLS e HTTP 200, mas canonical para `https://www.arquindex.com.br/`, ausência no sitemap auditado e divergência com o HTML dedicado do repositório.
+- **0/36:** publicação própria completa comprovada nesta revalidação.
+
+### Decisão
+
+0 uploads, 0 submissões e 0 peças sociais. Sem DNS ou canonical próprio/document root comprovado, não houve URL elegível. ARQ-007 e ARQ-099 permaneceram preservadas.
+
