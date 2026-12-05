@@ -162,3 +162,32 @@ As três verificações independentes registraram `NameResolutionError`/`ERR_NAM
 - **0 peças sociais:** nenhuma URL indisponível foi promovida.
 - ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Revalidação parcial — lote 4, itens 19–24 (05/12/2026, manhã BRT)
+
+**Cobertura desta atualização:** 6/56 hosts. Esta seção não atualiza os outros 50 nomes.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 19 | https://escaneardocumentosembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 20 | https://alfrescoembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 21 | https://digitalizacaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 22 | https://guardadocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 23 | https://gestaodocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 24 | https://incineracaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+As verificações de rede, Playwright mobile/desktop e canonical renderizada concordaram em `NameResolutionError`/`ERR_NAME_NOT_RESOLVED`. Os HTMLs do manifesto permanecem artefatos de repositório, não prova de publicação.
+
+### Evidências atuais
+
+- Rede/SEO: workflow `.github/workflows/auditoria-inventario56-20261205-manha.yml`; commit `27ea2b40d53773f30d9d14ce69fbed84bad82764`; execução [47515708959](https://github.com/arxazure/arquindex/actions/runs/47515708959); job `145660666815`; artefato `15931030803`; digest `sha256:5c4318b5437109dc657316c87b043ffc531cd83445389ef65d25db90f75ebdff`.
+- Mobile/desktop: workflow `.github/workflows/validar-mobile-inventario56-20261205-manha.yml`; commit `df619d56d82e6f2449c909638b515f4dfa622c29`; execução [47515712177](https://github.com/arxazure/arquindex/actions/runs/47515712177); job `145660676170`; artefato `15930333608`; digest `sha256:80ac357718c79b1937bebd4b0450afa801bbda1d5cfa4b4bccb72764f392a69b`.
+- Canonical renderizada: workflow `.github/workflows/validar-canonical-inventario56-20261205-manha.yml`; commit `9050d0b131ed317c07407f115fb190fee1494d5d`; execução [47515710766](https://github.com/arxazure/arquindex/actions/runs/47515710766); job `145660671613`; artefato `15930751696`; digest `sha256:5f60f2dead517dc5d86862243ec4623e8f494d8490c2291e24467cfee6108787`.
+- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7437376111`.
+
+### Decisão da rodada
+
+- **0 melhorias de produção e 0 uploads:** não existe host público resolvido.
+- **0 atualizações de sitemap e 0 submissões:** URLs NXDOMAIN não foram enviadas.
+- **0 peças sociais:** nenhuma URL indisponível foi promovida.
+- ARQ-007 e ARQ-099 permaneceram preservadas.
+
