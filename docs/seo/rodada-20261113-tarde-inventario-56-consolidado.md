@@ -162,32 +162,54 @@ As três verificações independentes registraram `NameResolutionError`/`ERR_NAM
 - **0 peças sociais:** nenhuma URL indisponível foi promovida.
 - ARQ-007 e ARQ-099 permaneceram preservadas.
 
-## Revalidação parcial — lote 4, itens 19–24 (05/12/2026, manhã BRT)
+## Revalidação parcial — lote 4, itens 19–20 e 29–32 (05/12/2026, manhã BRT)
 
-**Cobertura desta atualização:** 6/56 hosts. Esta seção não atualiza os outros 50 nomes.
+**Correção de mapeamento registrada em 05/12/2026 à tarde:** o relatório inicial chamou o lote de “itens 19–24”, mas as URLs efetivamente testadas correspondem aos itens 19, 20 e 29–32 do manifesto. Os resultados técnicos continuam válidos para as URLs testadas; a numeração foi corrigida sem apagar as evidências.
 
 | Item | URL | DNS | Publicação comprovada | Estado |
 |---:|---|---|---|---|
 | 19 | https://escaneardocumentosembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
 | 20 | https://alfrescoembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
-| 21 | https://digitalizacaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
-| 22 | https://guardadocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
-| 23 | https://gestaodocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
-| 24 | https://incineracaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 29 | https://digitalizacaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 30 | https://guardadocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 31 | https://gestaodocumentalemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 32 | https://incineracaodedocumentosemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
 
-As verificações de rede, Playwright mobile/desktop e canonical renderizada concordaram em `NameResolutionError`/`ERR_NAME_NOT_RESOLVED`. Os HTMLs do manifesto permanecem artefatos de repositório, não prova de publicação.
+As verificações de rede, Playwright mobile/desktop e canonical renderizada concordaram em `NameResolutionError`/`ERR_NAME_NOT_RESOLVED`.
 
-### Evidências atuais
+### Evidências
 
-- Rede/SEO: workflow `.github/workflows/auditoria-inventario56-20261205-manha.yml`; commit `27ea2b40d53773f30d9d14ce69fbed84bad82764`; execução [47515708959](https://github.com/arxazure/arquindex/actions/runs/47515708959); job `145660666815`; artefato `15931030803`; digest `sha256:5c4318b5437109dc657316c87b043ffc531cd83445389ef65d25db90f75ebdff`.
-- Mobile/desktop: workflow `.github/workflows/validar-mobile-inventario56-20261205-manha.yml`; commit `df619d56d82e6f2449c909638b515f4dfa622c29`; execução [47515712177](https://github.com/arxazure/arquindex/actions/runs/47515712177); job `145660676170`; artefato `15930333608`; digest `sha256:80ac357718c79b1937bebd4b0450afa801bbda1d5cfa4b4bccb72764f392a69b`.
-- Canonical renderizada: workflow `.github/workflows/validar-canonical-inventario56-20261205-manha.yml`; commit `9050d0b131ed317c07407f115fb190fee1494d5d`; execução [47515710766](https://github.com/arxazure/arquindex/actions/runs/47515710766); job `145660671613`; artefato `15930751696`; digest `sha256:5f60f2dead517dc5d86862243ec4623e8f494d8490c2291e24467cfee6108787`.
-- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7437376111`.
+- Rede/SEO: execução [47515708959](https://github.com/arxazure/arquindex/actions/runs/47515708959); commit `27ea2b40d53773f30d9d14ce69fbed84bad82764`; job `145660666815`; artefato `15931030803`; digest `sha256:5c4318b5437109dc657316c87b043ffc531cd83445389ef65d25db90f75ebdff`.
+- Mobile/desktop: execução [47515712177](https://github.com/arxazure/arquindex/actions/runs/47515712177); commit `df619d56d82e6f2449c909638b515f4dfa622c29`; job `145660676170`; artefato `15930333608`; digest `sha256:80ac357718c79b1937bebd4b0450afa801bbda1d5cfa4b4bccb72764f392a69b`.
+- Canonical renderizada: execução [47515710766](https://github.com/arxazure/arquindex/actions/runs/47515710766); commit `9050d0b131ed317c07407f115fb190fee1494d5d`; job `145660671613`; artefato `15930751696`; digest `sha256:5f60f2dead517dc5d86862243ec4623e8f494d8490c2291e24467cfee6108787`.
+- Correção acompanhada no comentário `7442366035` da [issue #10](https://github.com/arxazure/arquindex/issues/10).
 
-### Decisão da rodada
+### Decisão
 
-- **0 melhorias de produção e 0 uploads:** não existe host público resolvido.
-- **0 atualizações de sitemap e 0 submissões:** URLs NXDOMAIN não foram enviadas.
-- **0 peças sociais:** nenhuma URL indisponível foi promovida.
-- ARQ-007 e ARQ-099 permaneceram preservadas.
+0 uploads, 0 submissões e 0 peças sociais. ARQ-007 e ARQ-099 permaneceram preservadas.
+
+
+## Revalidação corretiva — itens 21–26 (05/12/2026, tarde BRT)
+
+**Cobertura desta atualização:** 6/56 hosts, selecionados para fechar a lacuna de numeração identificada na rodada da manhã.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 21 | https://consultorialgpd-betim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 22 | https://adequacaolgpd-betim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 23 | https://dpoembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 24 | https://canaldedenunciaslgpd-betim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 25 | https://ecmembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 26 | https://escanearprontuariomedicoembetim.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+### Evidências
+
+- Rede/SEO: execução [47548921509](https://github.com/arxazure/arquindex/actions/runs/47548921509); commit `d55f9db7bfd11ff3a7eb233cfb901207c45fb238`; job `145763848239`; artefato `15944821492`; digest `sha256:29cb5cffc7f07c8c9a0a32a6c83e5dc00ae56f9d964b90bba6d926bee03afd41`.
+- Mobile/desktop: execução [47548923398](https://github.com/arxazure/arquindex/actions/runs/47548923398); commit `9c5f221e74df0af1e6ca18e91d3ced42dd4d3e86`; job `145763854303`; artefato `15944499621`; digest `sha256:b5253ff431711b8f50ef55748f6b4f57bd976e0790e5008f0bb62dec7cd49e54`.
+- Canonical renderizada: execução [47548925304](https://github.com/arxazure/arquindex/actions/runs/47548925304); commit `1083f03904a62cc6ac79d054964d8f624c60f151`; job `145763860507`; artefato `15944816708`; digest `sha256:bf30edbd3c88e8148b8e25661ee593958a13e7d556dd8ce8916524d4b22072c7`.
+- Acompanhamento: [issue #10](https://github.com/arxazure/arquindex/issues/10), comentário `7442366035`.
+
+### Decisão
+
+Sem DNS, não há SSL, HTTP, canonical, title, H1, meta description, mobile, robots, sitemap, links internos, conteúdo, CTA ou formulário publicamente verificáveis. Foram realizados 0 uploads, 0 submissões e 0 peças sociais. ARQ-007 e ARQ-099 permaneceram preservadas.
 
