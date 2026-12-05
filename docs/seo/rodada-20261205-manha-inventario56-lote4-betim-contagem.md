@@ -1,9 +1,11 @@
-# Rodada SEO/GEO/AEO — inventário 56, lote 4 (itens 19–24)
+# Rodada SEO/GEO/AEO — inventário 56, lote 4 (itens 19–20 e 29–32)
 
 **Data:** 05/12/2026, manhã (America/Sao_Paulo)  
 **Escopo auditado:** 6 URLs  
 **Melhorias substanciais de produção:** 0, por ausência de DNS  
 **Publicação em produção:** nenhuma
+
+> **Correção registrada em 05/12/2026 à tarde:** a numeração original associou incorretamente quatro URLs de Contagem aos itens 21–24. Pelo manifesto, elas são os itens 29–32. Os testes e resultados permanecem válidos para as URLs efetivamente auditadas; os itens 21–26 foram revalidados separadamente na rodada da tarde.
 
 ## Resultado
 
@@ -13,10 +15,10 @@ Os dois últimos subdomínios do conjunto de Betim e os quatro primeiros de Cont
 |---:|---|---|---|---|
 | 19 | escaneardocumentosembetim.arquindex.com.br | NXDOMAIN | Não | Não publicado |
 | 20 | alfrescoembetim.arquindex.com.br | NXDOMAIN | Não | Não publicado |
-| 21 | digitalizacaodedocumentosemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
-| 22 | guardadocumentalemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
-| 23 | gestaodocumentalemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
-| 24 | incineracaodedocumentosemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
+| 29 | digitalizacaodedocumentosemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
+| 30 | guardadocumentalemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
+| 31 | gestaodocumentalemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
+| 32 | incineracaodedocumentosemcontagem.arquindex.com.br | NXDOMAIN | Não | Não publicado |
 
 Sem DNS, não há SSL, HTTP, canonical, title, H1, meta description, mobile, robots, sitemap, links internos, conteúdo original, CTA ou formulário publicamente verificáveis.
 
@@ -29,4 +31,4 @@ Sem DNS, não há SSL, HTTP, canonical, title, H1, meta description, mobile, rob
 
 ## Publicação e pendências
 
-Nenhum FTP/deploy, sitemap, Search Console, Bing, IndexNow ou divulgação foi acionado. Os HTMLs existentes no repositório não foram confundidos com publicação. A próxima rodada deve avançar pelos itens 25–30, mantendo o limite de seis URLs e os gates de DNS, origem e backup. ARQ-007 e ARQ-099 não foram reprocessadas.
+Nenhum FTP/deploy, sitemap, Search Console, Bing, IndexNow ou divulgação foi acionado. Os HTMLs existentes no repositório não foram confundidos com publicação. A lacuna dos itens 21–26 foi corrigida na rodada da tarde, com evidências próprias. A continuidade deve considerar o cursor real do manifesto e evitar inferir sequência apenas pelo nome da cidade. ARQ-007 e ARQ-099 não foram reprocessadas.
