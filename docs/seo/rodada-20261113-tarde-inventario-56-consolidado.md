@@ -245,3 +245,30 @@ Após reconciliar o cursor do manifesto, os itens 1–36 possuem evidência atua
 
 0 uploads, 0 submissões e 0 peças sociais. Sem DNS ou canonical próprio/document root comprovado, não houve URL elegível. ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Revalidação parcial — itens 37–42 (06/12/2026, manhã BRT)
+
+**Cobertura desta atualização:** 6/56 hosts; continuidade da faixa revalidada, sem afirmar atualização dos outros 50.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 37 | https://dpoemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 38 | https://canaldedenunciaslgpd-contagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 39 | https://ecmemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 40 | https://escanearprontuariomedicoemcontagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 41 | https://escaneardossiefuncionario-contagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 42 | https://digitalizacaodepartamentopessoal-contagem.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+### Evidências
+
+- Rede/SEO: execução [47645381549](https://github.com/arxazure/arquindex/actions/runs/47645381549); commit `590683c6e1475b5161038e9601b0d155bb5edd31`; job `146069003675`; artefato `15985823104`; digest `sha256:62a88b5e532a2c45ad97d23cdfd851fa7a35f9992674657ed28caec8dc9e5038`.
+- Mobile/desktop: execução [47645379471](https://github.com/arxazure/arquindex/actions/runs/47645379471); commit `0737d132d5395af4dad3c45418194da93cefdd23`; job `146068996509`; artefato `15986140570`; digest `sha256:29629137cea6aab775cf7af036a74faf72ba150f2eda4b289689b67e8af6301e`.
+- Canonical renderizado: execução [47645382870](https://github.com/arxazure/arquindex/actions/runs/47645382870); commit `bd3381143e5ebdb4f5c7b02c49ce390537806bca`; job `146069007241`; artefato `15985624015`; digest `sha256:6278d68eff0a61c1b33f6bdca0034803ddd886a114b71ba02bd82c105deb315d`.
+
+### Fechamento contínuo atualizado
+
+Itens 1–42 revalidados em 04–06/12/2026: 41 NXDOMAIN e 1 host HTTP 200 sem canonical próprio/publicação dedicada comprovada. Portanto, 0/42 possuem publicação própria completa comprovada.
+
+### Decisão
+
+0 uploads, 0 submissões e 0 peças sociais. A fila de divulgação registra canal “Não elegível”, data 06/12/2026, hash e ID ausentes por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
+
