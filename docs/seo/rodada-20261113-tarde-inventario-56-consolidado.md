@@ -299,3 +299,30 @@ Itens 1–48 revalidados em 04–06/12/2026: 47 NXDOMAIN e 1 host HTTP 200 sem c
 
 0 uploads, 0 submissões e 0 peças sociais. A fila de divulgação registra canal “Não elegível”, data 06/12/2026, hash e ID ausentes por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Revalidação parcial — itens 49–54 (06/12/2026, noite BRT)
+
+**Cobertura desta atualização:** 6/56 hosts; continuidade da faixa revalidada, sem afirmar atualização dos outros 50.
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 49 | https://consultorialgpd-novalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 50 | https://adequacaolgpd-novalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 51 | https://dpoemnovalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 52 | https://canaldedenunciaslgpd-novalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 53 | https://ecmemnovalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 54 | https://escanearprontuariomedicoemnovalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+### Evidências
+
+- Rede/SEO: execução [47717961850](https://github.com/arxazure/arquindex/actions/runs/47717961850); commit `142d677af13658d77354eed0e15b57c542aa82f4`; job `146298626923`; artefato `16015944287`; digest `sha256:c7334557e554fdea4407a4f3145dd5a55e510b4445009133e9cc0895c520b92c`.
+- Mobile/desktop: execução [47717965170](https://github.com/arxazure/arquindex/actions/runs/47717965170); commit `42b5946dbf90a2438c54808beb34b711d7935078`; job `146298637369`; artefato `16014989931`; digest `sha256:440d3f130a0911bfda4b8b3ede25b3804e782d6d636beceb9295b33d01b2680c`.
+- Canonical renderizado: execução [47717963064](https://github.com/arxazure/arquindex/actions/runs/47717963064); commit `8209180ef3bed3e5a16484d164422d1302da6075`; job `146298630576`; artefato `16016083668`; digest `sha256:d6585ffd7da6dfe104a2908572435489a8470ab5afac4a7d12875bb6c835b72c`.
+
+### Fechamento contínuo atualizado
+
+Itens 1–54 revalidados em 04–06/12/2026: 53 NXDOMAIN e 1 host HTTP 200 sem canonical próprio/publicação dedicada comprovada. Portanto, 0/54 possuem publicação própria completa comprovada.
+
+### Decisão
+
+0 uploads, 0 submissões e 0 peças sociais. A fila de divulgação registra canal “Não elegível”, data 06/12/2026, hash e ID ausentes por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
+
