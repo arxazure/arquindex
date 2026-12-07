@@ -1,0 +1,61 @@
+name: Diagnosticar overflow ARQ-065 2026-12-07
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/diagnosticar-overflow-arq065-20261207.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Localizar elementos excedentes
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          url='https://digitalizar-arquivos-especializada.arquindex.com.br/'
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              page=b.new_page(viewport={'width':390,'height':844})
+              r=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+              page.wait_for_timeout(1500)
+              result=page.evaluate("""() => {
+                const vw=document.documentElement.clientWidth;
+                const items=[...document.querySelectorAll('body *')].map((e,i)=>{
+                  const r=e.getBoundingClientRect(),s=getComputedStyle(e);
+                  return {i,tag:e.tagName.toLowerCase(),id:e.id||null,classes:[...e.classList].slice(0,8),
+                    left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
+                    scrollWidth:e.scrollWidth,clientWidth:e.clientWidth,display:s.display,position:s.position,
+                    whiteSpace:s.whiteSpace,overflowX:s.overflowX,
+                    text:(e.innerText||'').trim().replace(/\s+/g,' ').slice(0,120),
+                    html:e.outerHTML.slice(0,500)};
+                }).filter(x=>x.right>vw+1||x.left<-1||x.scrollWidth>x.clientWidth+1)
+                  .sort((a,b)=>(b.right-vw)-(a.right-vw)).slice(0,80);
+                return {url:location.href,http_status:200,viewport:vw,
+                  documentScrollWidth:Math.max(document.body.scrollWidth,document.documentElement.scrollWidth),
+                  offenders:items};
+              }""")
+              result['http_status']=r.status if r else None
+              print(json.dumps(result,ensure_ascii=False,indent=2))
+              with open('diagnostico-overflow-arq065-20261207.json','w',encoding='utf-8') as f: json.dump(result,f,ensure_ascii=False,indent=2)
+              assert result['http_status']==200
+              assert result['documentScrollWidth']>result['viewport']
+              assert result['offenders']
+              b.close()
+          PY
+      - name: Guardar evidencia
+        uses: actions/upload-artifact@v4
+        with:
+          name: diagnostico-overflow-arq065-20261207
+          path: diagnostico-overflow-arq065-20261207.json
