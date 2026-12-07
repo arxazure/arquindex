@@ -34,7 +34,8 @@ jobs:
                   for label,width,height in [('mobile',390,844),('desktop',1440,1000)]:
                       page=browser.new_page(viewport={'width':width,'height':height})
                       try:
-                          response=page.goto(url,wait_until='networkidle',timeout=45000)
+                          response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                          page.wait_for_timeout(1500)
                           metrics=page.evaluate("""() => {
                             const body=document.body,html=document.documentElement,text=body?body.innerText:'';
                             return {title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),charset:document.characterSet,
@@ -55,6 +56,10 @@ jobs:
               browser.close()
           with open('validacao-mobile-prioridades-20261207-tarde-arq048-053.json','w',encoding='utf-8') as f: json.dump(out,f,ensure_ascii=False,indent=2)
           assert len(out)==6
+          checks=[v for item in out for v in item['viewports'].values()]
+          assert all(v.get('reachable') and v.get('http_status')==200 for v in checks), 'viewport inacessível ou HTTP diferente de 200'
+          assert all(len(v.get('h1',[]))==1 for v in checks), 'H1 ausente ou duplicado'
+          assert all(not v.get('overflow') and not v.get('mojibake') for v in checks), 'overflow horizontal ou mojibake detectado'
           PY
       - name: Guardar evidencia
         if: always()
