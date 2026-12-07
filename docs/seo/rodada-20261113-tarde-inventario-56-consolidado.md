@@ -326,3 +326,22 @@ Itens 1–54 revalidados em 04–06/12/2026: 53 NXDOMAIN e 1 host HTTP 200 sem c
 
 0 uploads, 0 submissões e 0 peças sociais. A fila de divulgação registra canal “Não elegível”, data 06/12/2026, hash e ID ausentes por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
 
+## Fechamento da revalidação — itens 55–56 e total 56/56 (07/12/2026, manhã BRT)
+
+| Item | URL | DNS | Publicação comprovada | Estado |
+|---:|---|---|---|---|
+| 55 | https://escaneardossiefuncionario-novalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+| 56 | https://digitalizacaodepartamentopessoal-novalima.arquindex.com.br/ | NXDOMAIN | Não | Não publicado |
+
+### Evidências do lote final
+
+- Rede/SEO: execução [47812810012](https://github.com/arxazure/arquindex/actions/runs/47812810012); commit `a4399f825438d8a369539fe7c27fbd0bff3f31a4`; job `146607318261`; artefato `16056975879`; digest `sha256:93e349e6fcaa171f435eedc99ad982dec48ec6229413b8b42a7d1e4a8bfd5d68`.
+- Mobile/desktop: execução [47812818507](https://github.com/arxazure/arquindex/actions/runs/47812818507); commit `6d2507704602bd75d85f2a1cfbc21d64fb0ee01f`; job `146607348563`; artefato `16056702926`; digest `sha256:d000e9938f621118fdbc1c6adfeacf2a049a7a730eea898d08d7af4f4f4a0c8e`.
+- Canonical renderizado: execução [47812814382](https://github.com/arxazure/arquindex/actions/runs/47812814382); commit `5f57cc39000eae6fc6ca4e0e1de4836c5169b960`; job `146607333533`; artefato `16054619845`; digest `sha256:fe156c53465b755f5c3d05c335db399b7d5db4021a71c38be353992d24dec700`.
+
+### Resultado consolidado atual
+
+Revalidação concluída para 56/56 nomes do manifesto: 55 NXDOMAIN; 1 host HTTP 200 sem canonical próprio, sem presença no sitemap auditado e com conteúdo divergente do artefato dedicado. Assim, 0/56 possuem publicação própria completa comprovada.
+
+0 uploads, 0 submissões e 0 peças sociais. A fila do lote final registra canal “Não elegível”, data 07/12/2026, sem hash ou ID por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
+
