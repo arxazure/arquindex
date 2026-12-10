@@ -26,7 +26,7 @@ jobs:
           python - <<'PY'
           import os,json
           from playwright.sync_api import sync_playwright
-          css='''@media(max-width:760px){div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}}'''
+          css='''@media(max-width:760px){div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
           out=[]
           with sync_playwright() as p:
               b=p.chromium.launch(headless=True)
