@@ -1,4 +1,4 @@
-name: Auditoria prioridades ARQ-078 a ARQ-083 2026-12-10 manha
+name: Auditoria prioridades ARQ-078 a ARQ-083 2026-12-10 tarde
 
 on:
   workflow_dispatch:
@@ -97,9 +97,10 @@ jobs:
                   item={'url':url,'viewports':{}}
                   for label,width,height in [('mobile',390,844),('desktop',1440,1000)]:
                       page=browser.new_page(viewport={'width':width,'height':height})
+                      page.route('**/*', lambda route: route.abort() if route.request.resource_type in {'image','media','font'} else route.continue_())
                       try:
-                          response=page.goto(url,wait_until='domcontentloaded',timeout=30000)
-                          page.wait_for_timeout(1500)
+                          response=page.goto(url,wait_until='commit',timeout=30000)
+                          page.wait_for_timeout(5000)
                           m=page.evaluate("""() => {
                             const b=document.body,h=document.documentElement,t=b?b.innerText:'';
                             const cw=h?.clientWidth||0, sw=Math.max(b?.scrollWidth||0,h?.scrollWidth||0);
