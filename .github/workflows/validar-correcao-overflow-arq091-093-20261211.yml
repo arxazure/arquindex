@@ -1,0 +1,63 @@
+name: Validar correcao overflow ARQ-091 092 093 2026-12-11
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-correcao-overflow-arq091-093-20261211.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Simular correcao sem escrever em producao
+        env:
+          URLS: 'https://melhores-solucoes-digitalizacao-documentos-empresariais.arquindex.com.br/|https://solucoes-exin-solucao.arquindex.com.br/|https://solucoes-mapeamento-empresas.arquindex.com.br/'
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          css='''@media(max-width:760px){div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
+          out=[]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for url in os.environ['URLS'].split('|'):
+                  page=b.new_page(viewport={'width':390,'height':844})
+                  page.route('**/*', lambda route: route.abort() if route.request.resource_type in {'image','media','font'} else route.continue_())
+                  response=page.goto(url,wait_until='commit',timeout=30000)
+                  page.wait_for_timeout(5000)
+                  def measure():
+                      return page.evaluate("""() => {
+                        const d=document.documentElement,b=document.body;
+                        const cards=[...document.querySelectorAll('.trust-card')].map(x=>{const r=x.getBoundingClientRect();return {left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width)}});
+                        return {scrollWidth:Math.max(d.scrollWidth,b.scrollWidth),clientWidth:d.clientWidth,overflow:Math.max(d.scrollWidth,b.scrollWidth)>d.clientWidth+1,cards};
+                      }""")
+                  before=measure()
+                  page.add_style_tag(content=css)
+                  page.wait_for_timeout(250)
+                  after=measure()
+                  item={'url':url,'http_status':response.status if response else None,'before':before,'after':after}
+                  out.append(item); print(json.dumps(item,ensure_ascii=False))
+                  page.close()
+              b.close()
+          with open('validacao-overflow-arq091-093-20261211.json','w',encoding='utf-8') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          assert len(out)==3
+          assert all(x['http_status']==200 for x in out)
+          assert all(x['before']['overflow'] and x['before']['scrollWidth']==512 for x in out)
+          assert all(not x['after']['overflow'] and x['after']['scrollWidth']<=391 for x in out)
+          PY
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacao-overflow-arq091-093-20261211
+          path: validacao-overflow-arq091-093-20261211.json
