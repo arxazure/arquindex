@@ -1,0 +1,50 @@
+name: Validar overflow ARQ-170 e ARQ-173 2026-12-15
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-correcao-overflow-arq170-173-20261215.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Simular correcao sem escrita
+        env:
+          URLS: 'https://decreto10278-medico-sao-vicente.arquindex.com.br/|https://digitalizacao-digitalizacao-sp.arquindex.com.br/'
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          css='''@media(max-width:760px){div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;box-sizing:border-box!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
+          out=[]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for url in os.environ['URLS'].split('|'):
+                  page=b.new_page(viewport={'width':390,'height':844})
+                  page.route('**/*',lambda route: route.abort() if route.request.resource_type in {'image','media','font'} else route.continue_())
+                  response=page.goto(url,wait_until='commit',timeout=30000); page.wait_for_timeout(5000)
+                  def m(): return page.evaluate("""() => {const d=document.documentElement,b=document.body;return {scrollWidth:Math.max(d.scrollWidth,b.scrollWidth),clientWidth:d.clientWidth,overflow:Math.max(d.scrollWidth,b.scrollWidth)>d.clientWidth+1}}""")
+                  before=m(); page.add_style_tag(content=css); page.wait_for_timeout(250); after=m()
+                  item={'url':url,'status':response.status if response else None,'before':before,'after':after}
+                  out.append(item); print(json.dumps(item,ensure_ascii=False)); page.close()
+              b.close()
+          with open('validacao-overflow-arq170-173-20261215.json','w') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          assert len(out)==2 and all(x['status']==200 for x in out)
+          assert all(x['before']['overflow'] and not x['after']['overflow'] and x['after']['scrollWidth']<=391 for x in out)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-overflow-arq170-173-20261215
+          path: validacao-overflow-arq170-173-20261215.json
