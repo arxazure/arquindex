@@ -1,0 +1,98 @@
+name: Validar intencao ARQ-175 ARQ-179 ARQ-180 2026-12-15
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-intencao-arq175-179-180-20261215.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Validar metadados e H1 sem escrita
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          cases=[
+            {
+              'id':'ARQ-175','url':'https://digitalizar-digitalizacao-custo.arquindex.com.br/',
+              'title':'Quanto custa digitalizar documentos? Fatores de orçamento | Arquindex',
+              'h1':'Quanto custa digitalizar documentos? Fatores que definem o orçamento',
+              'description':'Conheça os fatores que definem um orçamento de digitalização: volume, estado do acervo, preparo, resolução, OCR, indexação, logística, prazo e requisitos de segurança.'
+            },
+            {
+              'id':'ARQ-179','url':'https://dpo-terceirizado-funciona-brasil.arquindex.com.br/',
+              'title':'Quando contratar DPO terceirizado: critérios e etapas | Arquindex',
+              'h1':'Quando contratar um DPO terceirizado',
+              'description':'Entenda quando o DPO terceirizado é indicado, como comparar a função interna e o serviço externo, quais etapas contratar e quais limites devem constar no escopo.'
+            },
+            {
+              'id':'ARQ-180','url':'https://dpo.arquindex.com.br/',
+              'title':'DPO as a Service: responsabilidades e entregáveis | Arquindex',
+              'h1':'DPO as a Service para apoiar a governança de privacidade',
+              'description':'Conheça responsabilidades, entregáveis, limites e rotina de acompanhamento de um serviço de DPO, com escopo definido conforme a operação e os riscos da organização.'
+            }
+          ]
+          out=[]
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              for case in cases:
+                  page=b.new_page(viewport={'width':390,'height':844})
+                  page.route('**/*',lambda route: route.abort() if route.request.resource_type in {'image','media','font'} else route.continue_())
+                  response=page.goto(case['url'],wait_until='commit',timeout=30000); page.wait_for_timeout(4500)
+                  before=page.evaluate("""() => ({
+                    title:document.title,
+                    h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),
+                    description:document.querySelector('meta[name="description"]')?.content||null,
+                    canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),
+                    forms:document.querySelectorAll('form').length,
+                    words:(document.body?.innerText||'').trim().split(/\s+/).filter(Boolean).length,
+                    scrollWidth:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),
+                    clientWidth:document.documentElement.clientWidth
+                  })""")
+                  page.evaluate("""c => {
+                    document.title=c.title;
+                    const h=document.querySelector('h1'); if(h) h.textContent=c.h1;
+                    let m=document.querySelector('meta[name="description"]');
+                    if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}
+                    m.content=c.description;
+                  }""",case)
+                  after=page.evaluate("""() => ({
+                    title:document.title,
+                    h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),
+                    description:document.querySelector('meta[name="description"]')?.content||null,
+                    canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),
+                    forms:document.querySelectorAll('form').length,
+                    words:(document.body?.innerText||'').trim().split(/\s+/).filter(Boolean).length,
+                    scrollWidth:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),
+                    clientWidth:document.documentElement.clientWidth
+                  })""")
+                  item={'id':case['id'],'url':case['url'],'status':response.status if response else None,'before':before,'after':after}
+                  out.append(item); print(json.dumps(item,ensure_ascii=False)); page.close()
+              b.close()
+          with open('validacao-intencao-arq175-179-180-20261215.json','w',encoding='utf-8') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          assert len(out)==3 and all(x['status']==200 for x in out)
+          assert len({x['after']['title'] for x in out})==3
+          assert len({x['after']['h1'][0] for x in out})==3
+          assert len({x['after']['description'] for x in out})==3
+          assert all(len(x['after']['canonicals'])==1 and x['after']['canonicals']==x['before']['canonicals'] for x in out)
+          assert all(x['after']['forms']==x['before']['forms'] for x in out)
+          assert all(x['after']['scrollWidth']<=x['after']['clientWidth']+1 for x in out)
+          PY
+      - name: Guardar evidencia
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: validacao-intencao-arq175-179-180-20261215
+          path: validacao-intencao-arq175-179-180-20261215.json
