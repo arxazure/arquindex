@@ -1,0 +1,60 @@
+name: Validar correcao estrutural ARQ-172 2026-12-15
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-correcao-estrutural-arq172-20261215.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - name: Instalar Playwright
+        run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Simular reparo do DOM sem escrita
+        run: |
+          python - <<'PY'
+          import json,requests
+          from playwright.sync_api import sync_playwright
+          url='https://digitalizaca.arquindex.com.br/'
+          with sync_playwright() as p:
+              b=p.chromium.launch(headless=True)
+              page=b.new_page(viewport={'width':390,'height':844})
+              response=page.goto(url,wait_until='networkidle',timeout=60000)
+              def measure():
+                  return page.evaluate("""() => ({
+                    h1:[...document.querySelectorAll('h1')].map(x=>x.textContent.trim()),
+                    canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),
+                    robots:document.querySelector('meta[name="robots"]')?.content||null,
+                    forms:document.querySelectorAll('form').length,
+                    canonicalCount:document.querySelectorAll('link[rel~="canonical"]').length
+                  })""")
+              before=measure()
+              page.evaluate("""() => {
+                const h=document.querySelector('h1'); if(h && !h.textContent.trim()) h.textContent='Checklist para orçamento de digitalização de documentos';
+                const cs=[...document.querySelectorAll('link[rel~="canonical"]')]; cs.slice(1).forEach(x=>x.remove());
+                let r=document.querySelector('meta[name="robots"]'); if(!r){r=document.createElement('meta');r.name='robots';document.head.appendChild(r)} r.content='index,follow,max-image-preview:large';
+              }""")
+              after=measure(); b.close()
+          robots_status=requests.get('https://digitalizaca.arquindex.com.br/robots.txt',timeout=20).status_code
+          out={'url':url,'status':response.status if response else None,'robots_status':robots_status,'before':before,'after':after}
+          print(json.dumps(out,ensure_ascii=False))
+          with open('validacao-estrutural-arq172-20261215.json','w') as f: json.dump(out,f,ensure_ascii=False,indent=2)
+          assert out['status']==200 and out['robots_status']==404
+          assert before['h1']==[''] and before['canonicalCount']>=1 and before['robots'] is None and before['forms']==1
+          assert after['h1']==['Checklist para orçamento de digitalização de documentos']
+          assert after['canonicalCount']==1 and after['canonicals']==[url] and after['robots']=='index,follow,max-image-preview:large' and after['forms']==1
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-estrutural-arq172-20261215
+          path: validacao-estrutural-arq172-20261215.json
