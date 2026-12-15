@@ -1,0 +1,65 @@
+name: Mobile enxuto ARQ-175 a ARQ-180 2026-12-15
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/mobile-enxuto-arq175-180-20261215.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Verificar 390 e 1440
+        env:
+          URLS: 'https://digitalizar-digitalizacao-custo.arquindex.com.br/|https://digitalizar-mapeamento-mg.arquindex.com.br/o-que-e.html|https://documentos.arquindex.com.br/|https://docusign.arquindex.com.br/|https://dpo-terceirizado-funciona-brasil.arquindex.com.br/|https://dpo.arquindex.com.br/'
+        run: |
+          python - <<'PY'
+          import os,json
+          from playwright.sync_api import sync_playwright
+          out=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True)
+            for url in os.environ['URLS'].split('|'):
+              item={'url':url,'viewports':{}}
+              for label,w,h in [('mobile',390,844),('desktop',1440,900)]:
+                page=b.new_page(viewport={'width':w,'height':h})
+                page.route('**/*',lambda r:r.abort() if r.request.resource_type in {'image','media','font'} else r.continue_())
+                try:
+                  resp=page.goto(url,wait_until='domcontentloaded',timeout=20000)
+                  page.wait_for_timeout(800)
+                  m=page.evaluate("""() => {const d=document.documentElement,b=document.body,t=b?.innerText||'';const sw=Math.max(d.scrollWidth,b?.scrollWidth||0);return {
+                    status:null,clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1,
+                    h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),
+                    canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),
+                    logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),
+                    nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),
+                    mojibake:/Ã[§£¡©]|â[€“€™]/.test(t)
+                  }}""")
+                  m['status']=resp.status if resp else None
+                except Exception as e: m={'error':str(e)}
+                item['viewports'][label]=m; page.close()
+              out.append(item); print(json.dumps(item,ensure_ascii=False))
+            b.close()
+          with open('mobile-enxuto-arq175-180-20261215.json','w',encoding='utf-8') as f:json.dump(out,f,ensure_ascii=False,indent=2)
+          vals=[v for i in out for v in i['viewports'].values()]
+          assert len(out)==6 and all(v.get('status')==200 for v in vals)
+          assert all(not v.get('overflow') for v in vals)
+          assert all(len(v.get('h1',[]))==1 for v in vals)
+          assert all(len(v.get('canonicals',[]))==1 for v in vals)
+          assert all(v.get('logo') and v.get('nav') and v.get('whatsapp') for v in vals)
+          assert all(not v.get('mojibake') for v in vals)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: mobile-enxuto-arq175-180-20261215
+          path: mobile-enxuto-arq175-180-20261215.json
