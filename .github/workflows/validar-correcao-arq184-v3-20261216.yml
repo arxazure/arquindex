@@ -1,0 +1,53 @@
+name: Validar correcao ARQ-184 v3 2026-12-16
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-correcao-arq184-v3-20261216.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Validar link longo e estrutura
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          root='https://empresas-brasil-digitalizacao-documental-garantia-confidenciali.arquindex.com.br/'
+          url=root+'comparativo.html'
+          css='''@media(max-width:760px){html,body{max-width:100%!important;overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box!important}a{display:inline-block!important;max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-all!important;white-space:normal!important}table{display:block!important;max-width:100%!important;overflow-x:auto!important}img,video,iframe{max-width:100%!important;height:auto!important}}'''
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True)
+            src=b.new_page(viewport={'width':390,'height':844});src.goto(root,wait_until='domcontentloaded',timeout=20000);src.wait_for_timeout(700)
+            logo=src.evaluate("""() => {const x=[...document.images].find(i=>/arquindex/i.test(i.alt||i.src));return x?{src:x.src,alt:x.alt||'Arquindex'}:null}""");src.close()
+            page=b.new_page(viewport={'width':390,'height':844});page.route('**/*',lambda r:r.abort() if r.request.resource_type in {'image','media','font'} else r.continue_())
+            resp=page.goto(url,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(800)
+            def snap():
+              return page.evaluate("""() => {const d=document.documentElement,b=document.body,sw=Math.max(d.scrollWidth,b.scrollWidth);return {title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),description:document.querySelector('meta[name="description"]')?.content||null,canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),forms:document.querySelectorAll('form').length,clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1}}""")
+            before=snap();page.add_style_tag(content=css)
+            page.evaluate("""({url,logo})=>{document.title='Critérios para comparar empresas de digitalização | Arquindex';const h=document.querySelector('h1');if(h)h.textContent='Como comparar empresas de digitalização documental';let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content='Compare empresas de digitalização por critérios verificáveis: escopo, preparo, resolução, OCR, indexação, segurança, rastreabilidade, aceite e suporte.';document.querySelectorAll('link[rel~="canonical"]').forEach(x=>x.remove());const c=document.createElement('link');c.rel='canonical';c.href=url;document.head.appendChild(c);if(![...document.images].find(x=>/arquindex/i.test(x.alt||x.src))){const img=document.createElement('img');img.src=logo.src;img.alt='Arquindex';img.className='arq-logo';(document.querySelector('header')||document.body).prepend(img)}}""",{'url':url,'logo':logo})
+            page.wait_for_timeout(300);after=snap();item={'url':url,'status':resp.status if resp else None,'before':before,'after':after}
+            print(json.dumps(item,ensure_ascii=False,indent=2))
+            with open('validacao-arq184-v3-20261216.json','w',encoding='utf-8') as f:json.dump(item,f,ensure_ascii=False,indent=2)
+            b.close()
+          assert item['status']==200 and item['before']['overflow'] and not item['after']['overflow']
+          assert item['after']['scrollWidth']<=391 and item['after']['canonicals']==[url]
+          assert item['after']['logo'] and item['after']['nav'] and item['after']['whatsapp']
+          assert item['after']['forms']==item['before']['forms']
+          assert 'Melhores empresas' not in item['after']['title'] and item['after']['title'].count('Arquindex')==1
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-arq184-v3-20261216
+          path: validacao-arq184-v3-20261216.json
