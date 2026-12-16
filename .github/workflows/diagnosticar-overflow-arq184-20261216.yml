@@ -1,0 +1,50 @@
+name: Diagnosticar overflow ARQ-184 2026-12-16
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/diagnosticar-overflow-arq184-20261216.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Identificar elementos
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          url='https://empresas-brasil-digitalizacao-documental-garantia-confidenciali.arquindex.com.br/comparativo.html'
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True);page=b.new_page(viewport={'width':390,'height':844})
+            page.route('**/*',lambda r:r.abort() if r.request.resource_type in {'image','media','font'} else r.continue_())
+            resp=page.goto(url,wait_until='domcontentloaded',timeout=20000);page.wait_for_timeout(1200)
+            data=page.evaluate("""() => {const cw=document.documentElement.clientWidth;return {
+              clientWidth:cw,scrollWidth:Math.max(document.documentElement.scrollWidth,document.body.scrollWidth),
+              offenders:[...document.querySelectorAll('body *')].map((el,i)=>{const r=el.getBoundingClientRect(),s=getComputedStyle(el);return {
+                i,tag:el.tagName.toLowerCase(),id:el.id||'',cls:(el.className||'').toString().slice(0,180),
+                text:(el.innerText||'').trim().slice(0,100),left:Math.round(r.left),right:Math.round(r.right),width:Math.round(r.width),
+                minWidth:s.minWidth,maxWidth:s.maxWidth,display:s.display,position:s.position,transform:s.transform,
+                grid:s.gridTemplateColumns,whiteSpace:s.whiteSpace,overflowX:s.overflowX
+              }}).filter(x=>x.right>cw+2||x.left<-2||x.width>cw+2).sort((a,b)=>b.right-a.right).slice(0,40)
+            }}""")
+            data['status']=resp.status if resp else None
+            print(json.dumps(data,ensure_ascii=False,indent=2))
+            with open('diagnostico-overflow-arq184-20261216.json','w',encoding='utf-8') as f:json.dump(data,f,ensure_ascii=False,indent=2)
+            b.close()
+          assert data['status']==200 and data['scrollWidth']>data['clientWidth']
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnostico-overflow-arq184-20261216
+          path: diagnostico-overflow-arq184-20261216.json
