@@ -1,0 +1,60 @@
+name: Validar melhorias ARQ-199 ARQ-201 ARQ-204 2026-12-18
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-melhorias-arq199-201-204-20261218.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Validar tres melhorias isoladas
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          cases=[
+            {"id":"ARQ-199","url":"https://ocr-rh-niteroi.arquindex.com.br/custo.html","title":"Como estimar o custo de OCR para documentos de RH | Arquindex","h1":"Fatores que compõem o custo de processamento com OCR para RH","description":"Entenda como volume, preparação, qualidade dos originais, campos extraídos, conferência e formato de entrega influenciam um orçamento de OCR para RH.","fix_mobile":False,"fix_canonical":True},
+            {"id":"ARQ-201","url":"https://scanners-digitalizacao-grandes-volumes-documentos.arquindex.com.br/","title":"Digitalização de grandes volumes: etapas e controle | Arquindex","h1":"Digitalização de grandes volumes com preparação, captura e conferência","description":"Conheça as etapas de um projeto de grande volume: inventário, preparação de lotes, captura, OCR, indexação, controle de qualidade e entrega.","fix_mobile":False,"fix_canonical":False},
+            {"id":"ARQ-204","url":"https://solucoes.arquindex.com.br/","title":"Como escolher soluções de gestão documental | Arquindex","h1":"Soluções de gestão documental conforme o problema e o processo","description":"Compare digitalização, OCR, guarda, organização, GED e ECM por objetivo, volume, acesso, integração, segurança e governança.","fix_mobile":True,"fix_canonical":False}
+          ]
+          css='''@media(max-width:760px){html,body{max-width:100%!important;overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box!important}div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
+          out=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True)
+            for case in cases:
+              page=b.new_page(viewport={"width":390,"height":844});page.route("**/*",lambda r:r.abort() if r.request.resource_type in {"image","media","font"} else r.continue_())
+              resp=page.goto(case["url"],wait_until="domcontentloaded",timeout=25000);page.wait_for_timeout(700)
+              def snap():
+                return page.evaluate("""() => {const d=document.documentElement,b=document.body,sw=Math.max(d.scrollWidth,b.scrollWidth);return {title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),description:document.querySelector('meta[name="description"]')?.content||null,canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),forms:document.querySelectorAll('form').length,clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1}}""")
+              before=snap()
+              if case["fix_mobile"]:page.add_style_tag(content=css)
+              page.evaluate("""c=>{document.title=c.title;const h=document.querySelector('h1');if(h)h.textContent=c.h1;let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=c.description;if(c.fix_canonical){document.querySelectorAll('link[rel~="canonical"]').forEach(x=>x.remove());const l=document.createElement('link');l.rel='canonical';l.href=c.url;document.head.appendChild(l)}}""",case)
+              page.wait_for_timeout(200);after=snap();const_item={"id":case["id"],"url":case["url"],"status":resp.status if resp else None,"before":before,"after":after};out.append(const_item)
+              assert const_item["status"]==200 and after["title"]==case["title"] and after["h1"]==[case["h1"]] and after["description"]==case["description"]
+              assert after["forms"]==before["forms"] and after["nav"]==before["nav"]
+              if case["fix_canonical"]:assert after["canonicals"]==[case["url"]]
+              else:assert after["canonicals"]==before["canonicals"]==[case["url"]]
+              if case["fix_mobile"]:assert before["overflow"] and not after["overflow"] and after["scrollWidth"]<=391
+              else:assert not before["overflow"] and not after["overflow"]
+              if case["id"]!="ARQ-199":assert after["logo"] and after["whatsapp"]
+              page.close()
+            b.close()
+          with open("validacao-arq199-201-204-20261218.json","w",encoding="utf-8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
+          print(json.dumps(out,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-arq199-201-204-20261218
+          path: validacao-arq199-201-204-20261218.json
