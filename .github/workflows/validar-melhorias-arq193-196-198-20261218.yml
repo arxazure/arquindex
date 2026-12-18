@@ -1,0 +1,60 @@
+name: Validar melhorias ARQ-193 ARQ-196 ARQ-198 2026-12-18
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-melhorias-arq193-196-198-20261218.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Validar tres melhorias isoladas
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+          cases=[
+            {"id":"ARQ-193","url":"https://inteligencia.arquindex.com.br/","title":"Automação e IA documental com revisão humana | Arquindex","h1":"Automação e inteligência artificial aplicada a documentos","description":"Entenda onde IA documental pode apoiar classificação, extração, busca e conferência, com revisão humana, privacidade, integrações e limites definidos.","fix_mobile":False},
+            {"id":"ARQ-196","url":"https://lgpdprivacidadededados.arquindex.com.br/","title":"Privacidade e proteção de dados na prática | Arquindex","h1":"Privacidade e proteção de dados: controles, direitos e evidências","description":"Organize controles de privacidade, atendimento a titulares, registros de tratamento, gestão de incidentes e evidências de governança de dados.","fix_mobile":True},
+            {"id":"ARQ-198","url":"https://melhores-consultorias-adequacao-lgpd-brasil.arquindex.com.br/","title":"Como avaliar uma consultoria de adequação à LGPD | Arquindex","h1":"Critérios para avaliar consultorias de adequação à LGPD","description":"Compare escopo, entregáveis, responsabilidades, evidências, acompanhamento e limites antes de contratar uma consultoria de adequação à LGPD.","fix_mobile":True}
+          ]
+          css='''@media(max-width:760px){html,body{max-width:100%!important;overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box!important}div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
+          out=[]
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True)
+            for case in cases:
+              page=b.new_page(viewport={"width":390,"height":844})
+              page.route("**/*",lambda r:r.abort() if r.request.resource_type in {"image","media","font"} else r.continue_())
+              resp=page.goto(case["url"],wait_until="domcontentloaded",timeout=25000);page.wait_for_timeout(700)
+              def snap():
+                return page.evaluate("""() => {const d=document.documentElement,b=document.body,sw=Math.max(d.scrollWidth,b.scrollWidth);return {title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),description:document.querySelector('meta[name="description"]')?.content||null,canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),forms:document.querySelectorAll('form').length,clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1}}""")
+              before=snap()
+              if case["fix_mobile"]:page.add_style_tag(content=css)
+              page.evaluate("""c=>{document.title=c.title;const h=document.querySelector('h1');if(h)h.textContent=c.h1;let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=c.description}""",case)
+              page.wait_for_timeout(200);after=snap()
+              item={"id":case["id"],"url":case["url"],"status":resp.status if resp else None,"before":before,"after":after};out.append(item)
+              assert item["status"]==200 and after["title"]==case["title"] and after["h1"]==[case["h1"]] and after["description"]==case["description"]
+              assert after["canonicals"]==before["canonicals"]==[case["url"]]
+              assert after["logo"] and after["nav"] and after["whatsapp"] and after["forms"]==before["forms"]
+              if case["fix_mobile"]:assert before["overflow"] and not after["overflow"] and after["scrollWidth"]<=391
+              else:assert not before["overflow"] and not after["overflow"]
+              page.close()
+            b.close()
+          with open("validacao-arq193-196-198-20261218.json","w",encoding="utf-8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
+          print(json.dumps(out,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-arq193-196-198-20261218
+          path: validacao-arq193-196-198-20261218.json
