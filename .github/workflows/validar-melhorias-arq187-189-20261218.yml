@@ -1,0 +1,85 @@
+name: Validar melhorias ARQ-187 a ARQ-189 2026-12-18
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-melhorias-arq187-189-20261218.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - run: |
+          pip install playwright
+          python -m playwright install chromium
+      - name: Validar tres melhorias isoladas
+        run: |
+          python - <<'PY'
+          import json
+          from playwright.sync_api import sync_playwright
+
+          cases = [
+            {
+              "id":"ARQ-187",
+              "url":"https://faz-consultoria-adequacao-lgpd.arquindex.com.br/",
+              "title":"O que faz uma consultoria de adequação à LGPD | Arquindex",
+              "h1":"O que faz uma consultoria de adequação à LGPD",
+              "description":"Entenda etapas, entregáveis e limites de uma consultoria de adequação à LGPD, do diagnóstico ao plano de ação e à governança contínua."
+            },
+            {
+              "id":"ARQ-188",
+              "url":"https://gestao-da-informacao.arquindex.com.br/",
+              "title":"Organização da informação, GED e ECM: diferenças | Arquindex",
+              "h1":"Organização da informação, GED e ECM: entenda as diferenças",
+              "description":"Compare organização da informação, GED e ECM para definir escopo, governança, acesso, versionamento e integração sem tratar as soluções como sinônimos."
+            },
+            {
+              "id":"ARQ-189",
+              "url":"https://gestao-lgpd-especializada.arquindex.com.br/",
+              "title":"Gestão especializada de adequação à LGPD | Arquindex",
+              "h1":"Gestão especializada de adequação à LGPD",
+              "description":"Veja como estruturar diagnóstico, prioridades, responsáveis, evidências e acompanhamento na gestão especializada de adequação à LGPD."
+            }
+          ]
+          css='''@media(max-width:760px){html,body{max-width:100%!important;overflow-x:hidden!important}*,*::before,*::after{box-sizing:border-box!important}div:has(> .trust-card),.trust,.aq-trust-grid{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:100%!important}.trust-card{min-width:0!important;width:auto!important;max-width:100%!important;overflow-wrap:anywhere!important}a{max-width:100%!important;overflow-wrap:anywhere!important;word-break:break-word!important}}'''
+          results=[]
+          with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            for case in cases:
+              page=browser.new_page(viewport={"width":390,"height":844})
+              page.route("**/*",lambda r:r.abort() if r.request.resource_type in {"image","media","font"} else r.continue_())
+              resp=page.goto(case["url"],wait_until="domcontentloaded",timeout=25000)
+              page.wait_for_timeout(700)
+              def snap():
+                return page.evaluate("""() => {const d=document.documentElement,b=document.body,sw=Math.max(d.scrollWidth,b.scrollWidth);return {title:document.title,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),description:document.querySelector('meta[name="description"]')?.content||null,canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),forms:document.querySelectorAll('form').length,clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1}}""")
+              before=snap()
+              page.add_style_tag(content=css)
+              page.evaluate("""c=>{document.title=c.title;const h=document.querySelector('h1');if(h)h.textContent=c.h1;let m=document.querySelector('meta[name="description"]');if(!m){m=document.createElement('meta');m.name='description';document.head.appendChild(m)}m.content=c.description;document.querySelectorAll('link[rel~="canonical"]').forEach(x=>x.remove());const l=document.createElement('link');l.rel='canonical';l.href=c.url;document.head.appendChild(l)}""",case)
+              page.wait_for_timeout(200)
+              after=snap()
+              item={"id":case["id"],"url":case["url"],"status":resp.status if resp else None,"before":before,"after":after}
+              results.append(item)
+              assert item["status"]==200
+              assert after["title"]==case["title"] and after["h1"]==[case["h1"]] and after["description"]==case["description"]
+              assert after["canonicals"]==[case["url"]]
+              assert after["forms"]==before["forms"] and after["nav"]==before["nav"]
+              if case["id"] in {"ARQ-187","ARQ-189"}:
+                assert before["overflow"] and not after["overflow"] and after["scrollWidth"]<=391
+                assert after["logo"] and after["whatsapp"]
+              page.close()
+            browser.close()
+          with open("validacao-arq187-189-20261218.json","w",encoding="utf-8") as f:
+            json.dump(results,f,ensure_ascii=False,indent=2)
+          print(json.dumps(results,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: validacao-arq187-189-20261218
+          path: validacao-arq187-189-20261218.json
