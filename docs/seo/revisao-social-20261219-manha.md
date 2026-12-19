@@ -1,6 +1,6 @@
 # Revisão social privada — manhã de 19/12/2026
 
-Estado geral: **pauta e três rascunhos Canva preparados; nenhuma publicação executada**.
+Estado geral: **publicações no Instagram e LinkedIn confirmadas; Google Business em processamento**.
 
 ## Deduplicação e destino
 
@@ -16,9 +16,9 @@ Estado geral: **pauta e três rascunhos Canva preparados; nenhuma publicação e
 
 | Canal | Conta exata | Ação disponível | Estado |
 |---|---|---|---|
-| Instagram | `17841429848911605` — arquindex | `create_image_post` | conectado; não publicado |
-| LinkedIn | `94842130` — Arquindex BH | `create_image_post` | conectado; não publicado |
-| Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | conectado; não publicado |
+| Instagram | `17841429848911605` — arquindex | `create_image_post` | publicado, ID confirmado |
+| LinkedIn | `94842130` — Arquindex BH | `create_image_post` | publicado e verificado publicamente |
+| Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | enviado; não reenviar enquanto processa |
 
 ## Instagram
 
@@ -29,8 +29,7 @@ Estado geral: **pauta e três rascunhos Canva preparados; nenhuma publicação e
 - Conceito visual: checklist editorial, sem fotografia de pessoas.
 - Logo oficial fornecido ao Canva como referência pelo ativo público `/assets/arquindex-restored/arquindex-logo-oficial.webp`.
 - Hash SHA-256 do texto: `237b708d43f5c65f90746199747900350d7089960fd22e50f474485cb4a8c609`
-- ID/link de publicação: `null`
-- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+- ID de publicação: `18032806814703954`. Publicado segundo o retorno do Instagram; permalink ainda não verificado.
 
 Texto exato:
 
@@ -52,8 +51,7 @@ Texto exato:
 - Conceito visual: documentação/contrato corporativo, fundo claro e faixa institucional.
 - Logo oficial fornecido como referência; fidelidade/posição ainda aguardam revisão visual.
 - Hash SHA-256 do texto: `f8b8d2aad65d1265e17a5f05ef279046ec99198bafec12ebd0ca61e04cda8040`
-- ID/link de publicação: `null`
-- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+- ID de publicação: `urn:li:share:7540020022501527552`. [Post e arte visíveis no LinkedIn](https://www.linkedin.com/feed/update/urn:li:share:7540020022501527552/).
 
 Texto exato:
 
@@ -77,8 +75,7 @@ Texto exato:
 - Conceito visual: fluxo abstrato de governança e proteção de dados, sem reutilizar a imagem dos demais canais.
 - Logo oficial fornecido como referência; fidelidade/posição ainda aguardam revisão visual.
 - Hash SHA-256 do texto: `91ce88156db073ec2c471a235491eec6ee85672314ff732c54f6e773996d18b8`
-- ID/link de publicação: `null`
-- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+- ID de publicação: `4706005322348653952`. Google retornou `PROCESSING`; não reenviar.
 
 Texto exato:
 
@@ -93,7 +90,7 @@ Texto exato:
 
 | Data candidata | Tema/página | Estado |
 |---|---|---|
-| 19/12 | ARQ-207 — escopo do DPO terceirizado | textos e três artes distintas gerados; revisão/aprovação pendentes |
+| 19/12 | ARQ-207 — escopo do DPO terceirizado | aprovados e enviados aos três perfis; Google em processamento |
 | 20/12 | ARQ-206 — tabela de temporalidade | bloqueada por canonical incorreta, identidade ausente e falta de origem/backup |
 | 21/12 | ARQ-209 — planejamento de digitalização | bloqueada pela regressão do 301 e decisão canônica pendente |
 | 22/12 | ARQ-210 — critérios de aceite de OCR | não produzir agora: pauta OCR já preparada em 18/12; evitar repetição |
@@ -105,8 +102,9 @@ A fila de sete dias está **parcial**: somente 19/12 possui pacote criativo dest
 
 ## Publicação e comprovação
 
-- Instagram: não publicado; media ID `null`.
-- LinkedIn: não publicado; post ID `null`.
-- Google Business: não publicado; local post ID `null`.
-- Revisão diária privada: este arquivo reúne o lote único; a execução atual não expôs ação para enviar à conversa `6b0e1a420e7483e98d9064deeeba445a`.
-- Indexação, posição, leads e aprovação: não inferidos.
+Marina aprovou as três versões de texto, imagem e perfil no ChatGPT, em 19/12 às 08h47 (Brasília). Não repetir este lote.
+
+- Instagram: confirmação de criação, media ID `18032806814703954`; permalink não verificado.
+- LinkedIn: [post público verificado](https://www.linkedin.com/feed/update/urn:li:share:7540020022501527552/), URN `urn:li:share:7540020022501527552`.
+- Google Business: aceito; recurso `accounts/111390525053034972643/locations/2344229015359741158/localPosts/4706005322348653952` retornou `PROCESSING`. Confirmar no perfil antes de qualquer nova tentativa. Consulta via Windsor indisponível pelo limite de contas do plano; não modificar plano nem desconectar contas.
+- Sem alterações no site ou no Capture Pro nesta publicação.
