@@ -108,3 +108,7 @@ Marina aprovou as três versões de texto, imagem e perfil no ChatGPT, em 19/12 
 - LinkedIn: [post público verificado](https://www.linkedin.com/feed/update/urn:li:share:7540020022501527552/), URN `urn:li:share:7540020022501527552`.
 - Google Business: aceito; recurso `accounts/111390525053034972643/locations/2344229015359741158/localPosts/4706005322348653952` retornou `PROCESSING`. Confirmar no perfil antes de qualquer nova tentativa. Consulta via Windsor indisponível pelo limite de contas do plano; não modificar plano nem desconectar contas.
 - Sem alterações no site ou no Capture Pro nesta publicação.
+
+## Verificação do link publicado no LinkedIn — 19/12
+
+O [link público](https://lnkd.in/dDzVVy-W) aponta à ARQ-207, mas o href de continuação observável traz `utmsource=linkedin&utmmedium=organicsocial&utmcampaign=dpoescopo20261219&utmcontent=linkedinpost`. Compare com o texto aprovado acima. O destino funciona; os nomes não correspondem aos [parâmetros padrão do GA4](https://support.google.com/analytics/answer/10917952). Não há evidência de perda de cliques nem de qual etapa transformou os parâmetros. Não editar nem repostar este lote. Em futuras rodadas, comparar href e destino final com os pares decodificados aprovados; conferir identidade Open Graph junto à canonical na auditoria de páginas.
