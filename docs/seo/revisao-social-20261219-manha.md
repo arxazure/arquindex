@@ -1,0 +1,112 @@
+# Revisão social privada — manhã de 19/12/2026
+
+Estado geral: **pauta e três rascunhos Canva preparados; nenhuma publicação executada**.
+
+## Deduplicação e destino
+
+- Pauta distinta do lote de OCR preparado em 18/12.
+- ARQ-007 e ARQ-099 preservadas; nenhum post foi recriado.
+- Página: **ARQ-207**.
+- Destino-base verificado: https://vantagens-contratar-dpo-terceirizado.arquindex.com.br/
+- Estado do destino: HTTP 200, canonical própria, logo/menu/WhatsApp, mobile e desktop sem overflow. O sitemap local não contém a URL e não há formulário.
+- Tema: **o que avaliar no escopo de um DPO terceirizado antes da contratação**.
+- Sem preços, ofertas, ranking, urgência, anúncio pago ou alegação de transferência integral de responsabilidade.
+
+## Conectores revalidados
+
+| Canal | Conta exata | Ação disponível | Estado |
+|---|---|---|---|
+| Instagram | `17841429848911605` — arquindex | `create_image_post` | conectado; não publicado |
+| LinkedIn | `94842130` — Arquindex BH | `create_image_post` | conectado; não publicado |
+| Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | conectado; não publicado |
+
+## Instagram
+
+- Página: ARQ-207
+- Data: 19/12/2026
+- Canva: `DAHeK7kG8c4` — https://canva.link/7rfbskutrylf9tn
+- Dimensão: 1080 × 1350
+- Conceito visual: checklist editorial, sem fotografia de pessoas.
+- Logo oficial fornecido ao Canva como referência pelo ativo público `/assets/arquindex-restored/arquindex-logo-oficial.webp`.
+- Hash SHA-256 do texto: `237b708d43f5c65f90746199747900350d7089960fd22e50f474485cb4a8c609`
+- ID/link de publicação: `null`
+- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+
+Texto exato:
+
+> DPO terceirizado: o que avaliar antes de contratar
+>
+> Antes de comparar propostas, defina o escopo: responsabilidades, canais de atendimento, rotinas de acompanhamento, evidências e limites da atuação.
+>
+> Conheça a página da Arquindex:
+> https://vantagens-contratar-dpo-terceirizado.arquindex.com.br/?utm_source=instagram&utm_medium=organic_social&utm_campaign=dpo_escopo_20261219&utm_content=feed_post
+>
+> #LGPD #DPO #Governança #Arquindex
+
+## LinkedIn
+
+- Página: ARQ-207
+- Data: 19/12/2026
+- Canva: `DAHeK54M5L4` — https://canva.link/hkw3se6hjojkmsx
+- Dimensão: 1200 × 627
+- Conceito visual: documentação/contrato corporativo, fundo claro e faixa institucional.
+- Logo oficial fornecido como referência; fidelidade/posição ainda aguardam revisão visual.
+- Hash SHA-256 do texto: `f8b8d2aad65d1265e17a5f05ef279046ec99198bafec12ebd0ca61e04cda8040`
+- ID/link de publicação: `null`
+- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+
+Texto exato:
+
+> DPO terceirizado: clareza de escopo antes do contrato
+>
+> A contratação deve deixar claros o papel do encarregado, as responsabilidades de cada parte, os canais de contato, as rotinas de acompanhamento e as evidências previstas no serviço.
+>
+> Esses critérios ajudam a comparar propostas sem confundir terceirização com transferência integral de responsabilidade.
+>
+> Saiba mais:
+> https://vantagens-contratar-dpo-terceirizado.arquindex.com.br/?utm_source=linkedin&utm_medium=organic_social&utm_campaign=dpo_escopo_20261219&utm_content=linkedin_post
+>
+> #LGPD #DPO #GovernançaDeDados #Arquindex
+
+## Google Business Profile
+
+- Página: ARQ-207
+- Data: 19/12/2026
+- Canva: `DAHeK4us_1k` — https://canva.link/3bsrlyasx1whm3g
+- Dimensão: 1080 × 1080
+- Conceito visual: fluxo abstrato de governança e proteção de dados, sem reutilizar a imagem dos demais canais.
+- Logo oficial fornecido como referência; fidelidade/posição ainda aguardam revisão visual.
+- Hash SHA-256 do texto: `91ce88156db073ec2c471a235491eec6ee85672314ff732c54f6e773996d18b8`
+- ID/link de publicação: `null`
+- Estado: **rascunho; aguarda revisão visual e aprovação exata de texto, arte e destino; não publicado**.
+
+Texto exato:
+
+> DPO terceirizado em Belo Horizonte: avalie escopo, responsabilidades, canais, rotinas e limites antes de contratar.
+>
+> A Arquindex apresenta uma página dedicada ao tema para apoiar essa análise.
+>
+> Saiba mais:
+> https://vantagens-contratar-dpo-terceirizado.arquindex.com.br/?utm_source=google&utm_medium=organic_local&utm_campaign=dpo_escopo_20261219&utm_content=business_profile_post
+
+## Fila adiantada de sete dias — estado real
+
+| Data candidata | Tema/página | Estado |
+|---|---|---|
+| 19/12 | ARQ-207 — escopo do DPO terceirizado | textos e três artes distintas gerados; revisão/aprovação pendentes |
+| 20/12 | ARQ-206 — tabela de temporalidade | bloqueada por canonical incorreta, identidade ausente e falta de origem/backup |
+| 21/12 | ARQ-209 — planejamento de digitalização | bloqueada pela regressão do 301 e decisão canônica pendente |
+| 22/12 | ARQ-210 — critérios de aceite de OCR | não produzir agora: pauta OCR já preparada em 18/12; evitar repetição |
+| 23/12 | ARQ-208 — critérios para consultoria LGPD | bloqueada por ranking sem critérios, canonical/title e sobreposição com ARQ-198 |
+| 24/12 | ARQ-205 — conteúdo em espanhol | bloqueada por listagem de diretório e ausência de página válida |
+| 25/12 | Capture público — digitalização/indexação | bloqueada por ausência de preview, escrita, papel e restauração comprovados |
+
+A fila de sete dias está **parcial**: somente 19/12 possui pacote criativo desta rodada; os demais dias não são classificados como prontos. Não será usado silêncio como aprovação e não haverá publicação dupla para compensar falha diária.
+
+## Publicação e comprovação
+
+- Instagram: não publicado; media ID `null`.
+- LinkedIn: não publicado; post ID `null`.
+- Google Business: não publicado; local post ID `null`.
+- Revisão diária privada: este arquivo reúne o lote único; a execução atual não expôs ação para enviar à conversa `6b0e1a420e7483e98d9064deeeba445a`.
+- Indexação, posição, leads e aprovação: não inferidos.
