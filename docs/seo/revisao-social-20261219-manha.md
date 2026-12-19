@@ -1,6 +1,6 @@
 # Revisão social privada — manhã de 19/12/2026
 
-Estado geral: **Instagram publicado pelo retorno do conector, LinkedIn verificado publicamente e Google Business verificado publicamente**.
+Estado geral: **publicações no Instagram, LinkedIn e Google Business verificadas publicamente**.
 
 ## Deduplicação e destino
 
@@ -16,7 +16,7 @@ Estado geral: **Instagram publicado pelo retorno do conector, LinkedIn verificad
 
 | Canal | Conta exata | Ação disponível | Estado |
 |---|---|---|---|
-| Instagram | `17841429848911605` — arquindex | `create_image_post` | publicado, ID confirmado |
+| Instagram | `17841429848911605` — arquindex | `create_image_post` | publicado e verificado publicamente |
 | LinkedIn | `94842130` — Arquindex BH | `create_image_post` | publicado e verificado publicamente |
 | Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | publicado e verificado no perfil público; não reenviar |
 
@@ -29,7 +29,7 @@ Estado geral: **Instagram publicado pelo retorno do conector, LinkedIn verificad
 - Conceito visual: checklist editorial, sem fotografia de pessoas.
 - Logo oficial fornecido ao Canva como referência pelo ativo público `/assets/arquindex-restored/arquindex-logo-oficial.webp`.
 - Hash SHA-256 do texto: `237b708d43f5c65f90746199747900350d7089960fd22e50f474485cb4a8c609`
-- ID de publicação: `18032806814703954`. Publicado segundo o retorno do Instagram; permalink ainda não verificado.
+- ID de publicação: `18032806814703954`. [Post público verificado no Instagram](https://www.instagram.com/arquindex/p/DhIQYEWjDvy/) às 20h38 (Brasília), com a legenda e a URL aprovadas.
 
 Texto exato:
 
@@ -90,7 +90,7 @@ Texto exato:
 
 | Data candidata | Tema/página | Estado |
 |---|---|---|
-| 19/12 | ARQ-207 — escopo do DPO terceirizado | enviados aos três perfis; LinkedIn e Google verificados publicamente, Instagram com media ID confirmado |
+| 19/12 | ARQ-207 — escopo do DPO terceirizado | publicados e verificados publicamente nos três perfis oficiais |
 | 20/12 | ARQ-206 — tabela de temporalidade | bloqueada por canonical incorreta, identidade ausente e falta de origem/backup |
 | 21/12 | ARQ-209 — planejamento de digitalização | bloqueada pela regressão do 301 e decisão canônica pendente |
 | 22/12 | ARQ-210 — critérios de aceite de OCR | não produzir agora: pauta OCR já preparada em 18/12; evitar repetição |
@@ -104,7 +104,7 @@ A fila de sete dias está **parcial**: somente 19/12 possui pacote criativo dest
 
 Marina aprovou as três versões de texto, imagem e perfil no ChatGPT, em 19/12 às 08h47 (Brasília). Não repetir este lote.
 
-- Instagram: confirmação de criação, media ID `18032806814703954`; permalink não verificado.
+- Instagram: [post público verificado](https://www.instagram.com/arquindex/p/DhIQYEWjDvy/), media ID `18032806814703954`; legenda e URL aprovadas visíveis publicamente.
 - LinkedIn: [post público verificado](https://www.linkedin.com/feed/update/urn:li:share:7540020022501527552/), URN `urn:li:share:7540020022501527552`.
 - Google Business: o recurso `accounts/111390525053034972643/locations/2344229015359741158/localPosts/4706005322348653952`, antes em `PROCESSING`, foi [verificado no perfil público](https://www.google.com/maps/place/Arquindex+em+BH+Digitaliza%C3%A7%C3%A3o+de+Documentos/@-19.9618995,-43.946346,17z/data=!3m1!4b1!4m6!3m5!1s0xa697ec0aa05999:0xbf559f003f86ef88!8m2!3d-19.9618995!4d-43.946346!16s%2Fg%2F11bbt3czf2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D) às 14h41 (Brasília), com texto e destino aprovados. O perfil não apresentou URL exclusiva do post. Consulta via Windsor continua indisponível pelo limite de contas do plano; não modificar plano nem desconectar contas.
 - Sem alterações no site ou no Capture Pro nesta publicação.
