@@ -1,6 +1,6 @@
 # Revisão social privada — manhã de 19/12/2026
 
-Estado geral: **publicações no Instagram e LinkedIn confirmadas; Google Business em processamento**.
+Estado geral: **Instagram publicado pelo retorno do conector, LinkedIn verificado publicamente e Google Business verificado publicamente**.
 
 ## Deduplicação e destino
 
@@ -18,7 +18,7 @@ Estado geral: **publicações no Instagram e LinkedIn confirmadas; Google Busine
 |---|---|---|---|
 | Instagram | `17841429848911605` — arquindex | `create_image_post` | publicado, ID confirmado |
 | LinkedIn | `94842130` — Arquindex BH | `create_image_post` | publicado e verificado publicamente |
-| Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | enviado; não reenviar enquanto processa |
+| Google Business Profile | `locations/2344229015359741158` — Arquindex em BH | `create_local_post` | publicado e verificado no perfil público; não reenviar |
 
 ## Instagram
 
@@ -75,7 +75,7 @@ Texto exato:
 - Conceito visual: fluxo abstrato de governança e proteção de dados, sem reutilizar a imagem dos demais canais.
 - Logo oficial fornecido como referência; fidelidade/posição ainda aguardam revisão visual.
 - Hash SHA-256 do texto: `91ce88156db073ec2c471a235491eec6ee85672314ff732c54f6e773996d18b8`
-- ID de publicação: `4706005322348653952`. Google retornou `PROCESSING`; não reenviar.
+- ID de publicação: `4706005322348653952`. O envio havia retornado `PROCESSING`; às 14h41 (Brasília), o post foi verificado no perfil público do Google Maps com o texto e o destino aprovados. O perfil não expôs uma URL pública exclusiva do post; a evidência pública é o [perfil oficial da Arquindex em BH](https://www.google.com/maps/place/Arquindex+em+BH+Digitaliza%C3%A7%C3%A3o+de+Documentos/@-19.9618995,-43.946346,17z/data=!3m1!4b1!4m6!3m5!1s0xa697ec0aa05999:0xbf559f003f86ef88!8m2!3d-19.9618995!4d-43.946346!16s%2Fg%2F11bbt3czf2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D). Não reenviar.
 
 Texto exato:
 
@@ -90,7 +90,7 @@ Texto exato:
 
 | Data candidata | Tema/página | Estado |
 |---|---|---|
-| 19/12 | ARQ-207 — escopo do DPO terceirizado | aprovados e enviados aos três perfis; Google em processamento |
+| 19/12 | ARQ-207 — escopo do DPO terceirizado | enviados aos três perfis; LinkedIn e Google verificados publicamente, Instagram com media ID confirmado |
 | 20/12 | ARQ-206 — tabela de temporalidade | bloqueada por canonical incorreta, identidade ausente e falta de origem/backup |
 | 21/12 | ARQ-209 — planejamento de digitalização | bloqueada pela regressão do 301 e decisão canônica pendente |
 | 22/12 | ARQ-210 — critérios de aceite de OCR | não produzir agora: pauta OCR já preparada em 18/12; evitar repetição |
@@ -106,7 +106,7 @@ Marina aprovou as três versões de texto, imagem e perfil no ChatGPT, em 19/12 
 
 - Instagram: confirmação de criação, media ID `18032806814703954`; permalink não verificado.
 - LinkedIn: [post público verificado](https://www.linkedin.com/feed/update/urn:li:share:7540020022501527552/), URN `urn:li:share:7540020022501527552`.
-- Google Business: aceito; recurso `accounts/111390525053034972643/locations/2344229015359741158/localPosts/4706005322348653952` retornou `PROCESSING`. Confirmar no perfil antes de qualquer nova tentativa. Consulta via Windsor indisponível pelo limite de contas do plano; não modificar plano nem desconectar contas.
+- Google Business: o recurso `accounts/111390525053034972643/locations/2344229015359741158/localPosts/4706005322348653952`, antes em `PROCESSING`, foi [verificado no perfil público](https://www.google.com/maps/place/Arquindex+em+BH+Digitaliza%C3%A7%C3%A3o+de+Documentos/@-19.9618995,-43.946346,17z/data=!3m1!4b1!4m6!3m5!1s0xa697ec0aa05999:0xbf559f003f86ef88!8m2!3d-19.9618995!4d-43.946346!16s%2Fg%2F11bbt3czf2?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D) às 14h41 (Brasília), com texto e destino aprovados. O perfil não apresentou URL exclusiva do post. Consulta via Windsor continua indisponível pelo limite de contas do plano; não modificar plano nem desconectar contas.
 - Sem alterações no site ou no Capture Pro nesta publicação.
 
 ## Verificação do link publicado no LinkedIn — 19/12
