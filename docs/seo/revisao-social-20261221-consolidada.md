@@ -191,6 +191,20 @@ Saiba mais:
 https://lgpd.arquindex.com.br/?utm_source=google&utm_medium=organic_local&utm_campaign=lgpd_canal_titular_controles_20261221&utm_content=business_profile_post
 ```
 
+## Fila editorial de sete dias
+
+| Data BRT | Manhã técnica | Tarde aplicação | Noite governança | Estado |
+|---|---|---|---|---|
+| 21/12 | ARQ-181 — permissões e versionamento GED/ECM | ARQ-224 — rastreabilidade do databook de engenharia | ARQ-195 — canal do titular e controles LGPD | Textos completos; 5/9 artes utilizáveis; ARQ-181/195 bloqueadas por og:url |
+| 22/12 | Digitalização/OCR — amostragem e critérios de qualidade | Databook de mineração — desenhos, certificados e lotes | DPO — escopo, canal e limites | Temas definidos; URL, textos e artes pendentes de validação/deduplicação |
+| 23/12 | Alfresco — perfis, grupos e recuperação | Databook de engenharia — revisão e aceite | LGPD — registro de solicitações | Temas definidos; evitar repetir a peça de 21/12 |
+| 24/12 | OCR — legibilidade, orientação e conferência | Mineração — rastreabilidade de equipamentos | DPO — responsáveis e evidências | Pauta futura; sem alegações de precisão universal |
+| 25/12 | GED — versionamento e retenção | Databook — índice mestre e pendências | LGPD — controles documentais | Pauta futura; destinos ainda não selecionados |
+| 26/12 | Digitalização certificada — metadados e QA | Engenharia — entrega e aceite documental | DPO — quando escalar análise | Pauta futura; sem promessa automática de conformidade |
+| 27/12 | Alfresco — permissões e auditoria | Mineração — documentação por lote | LGPD — governança do canal | Pauta futura; requer nova diferenciação antes de produzir |
+
+A fila posterior a 21/12 é planejamento, não material aprovado nem pronto para publicar. Cada URL será selecionada somente após verificar intenção, conteúdo, identidade, canonical/og:url, mobile, sitemap e histórico social.
+
 ## Estado da fila
 
 - Artes utilizáveis e visualmente inspecionadas: 5 de 9.
