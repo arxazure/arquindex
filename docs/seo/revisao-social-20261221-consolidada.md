@@ -215,3 +215,7 @@ A fila posterior a 21/12 é planejamento, não material aprovado nem pronto para
 - IDs/URLs públicos de posts: nenhum.
 
 Não publicar lote parcial, não reutilizar arte rejeitada e não contar rascunhos como publicações.
+
+## Atualização de revisão ARQ-224 — 20/12, 14h19 BRT
+
+A arte de LinkedIn ganhou uma prévia revisada visualmente em cópia separada 1200 × 627, no Canva. Título: “Databook de engenharia: rastreabilidade antes da entrega”. Faixa: “Desenhos • revisões • certificados • aceite”. O original DPO foi preservado. O Dot enviou as três versões exatas e as artes para aprovação conjunta de salvamento e publicação às 14h40 BRT de 21/12. A cópia permanece com edição não salva e o lote não foi publicado. Aguardar a decisão explícita; não recriar a arte ou reapresentar o mesmo lote em outra conversa. ARQ-181/195 continuam bloqueadas.
