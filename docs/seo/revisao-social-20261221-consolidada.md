@@ -4,6 +4,8 @@
 **Estado:** rascunhos exatos para aprovação; **nenhuma peça desta revisão foi publicada**.  
 **Regra:** aprovação da frequência não aprova texto, arte ou destino. Cada versão só poderá ser publicada após aprovação específica e, nos casos técnicos bloqueados, após nova validação do destino.
 
+> **Atualização da tarde — 20/12/2026:** a prévia LinkedIn do Databook foi convertida em design Canva editável e inspecionada. Com isso, ARQ-224 possui três artes distintas e textos completos, mas continua **não aprovada e não publicada**.
+
 ## Verificação dos destinos
 
 Workflow: https://github.com/arxazure/arquindex/actions/runs/50628594360  
@@ -98,8 +100,13 @@ https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/pedro-
 
 ### LinkedIn
 
-- Arte 1200 × 627 pendente: geração interrompida por limite de créditos do Canva. Nenhuma imagem substituta foi usada.
-- Hash: `e2f0654bc1ec8763d5cb0f8140bf8342919f4b4e0ba520021ca5588f638de209`
+- Arte Canva editável: https://www.canva.com/d/fZiSIvTZElXCHpy
+- Design: `DAHeScw-WJ8`
+- Origem da prévia: `Previa-LinkedIn-Databook-Arquindex.png` (`libfile_df2f06068b14819196a7ddd3a0f503ed`)
+- Dimensão efetiva: 600 × 313, mesma proporção aproximada de 1200 × 627; visualmente inspecionada, distinta das demais e sem corte aparente.
+- Texto visível: “Databook de engenharia: rastreabilidade antes da entrega” e “Desenhos • revisões • certificados • aceite”.
+- Hash SHA-256 da mídia: `023232aecab28e0625b566f6eae3566f45d5194bd3224c366976344e3c64bde7`
+- Hash SHA-256 do texto exato: `e2f0654bc1ec8763d5cb0f8140bf8342919f4b4e0ba520021ca5588f638de209`
 
 ```text
 Databook de engenharia: a rastreabilidade começa antes da entrega final.
@@ -195,7 +202,7 @@ https://lgpd.arquindex.com.br/?utm_source=google&utm_medium=organic_local&utm_ca
 
 | Data BRT | Manhã técnica | Tarde aplicação | Noite governança | Estado |
 |---|---|---|---|---|
-| 21/12 | ARQ-181 — permissões e versionamento GED/ECM | ARQ-224 — rastreabilidade do databook de engenharia | ARQ-195 — canal do titular e controles LGPD | Textos completos; 5/9 artes utilizáveis; ARQ-181/195 bloqueadas por og:url |
+| 21/12 | ARQ-181 — permissões e versionamento GED/ECM | ARQ-224 — rastreabilidade do databook de engenharia | ARQ-195 — canal do titular e controles LGPD | Textos completos; 6/9 artes utilizáveis; lote ARQ-224 com 3 artes disponível para aprovação; ARQ-181/195 bloqueadas por og:url |
 | 22/12 | Digitalização/OCR — amostragem e critérios de qualidade | Databook de mineração — desenhos, certificados e lotes | DPO — escopo, canal e limites | Temas definidos; URL, textos e artes pendentes de validação/deduplicação |
 | 23/12 | Alfresco — perfis, grupos e recuperação | Databook de engenharia — revisão e aceite | LGPD — registro de solicitações | Temas definidos; evitar repetir a peça de 21/12 |
 | 24/12 | OCR — legibilidade, orientação e conferência | Mineração — rastreabilidade de equipamentos | DPO — responsáveis e evidências | Pauta futura; sem alegações de precisão universal |
@@ -207,8 +214,8 @@ A fila posterior a 21/12 é planejamento, não material aprovado nem pronto para
 
 ## Estado da fila
 
-- Artes utilizáveis e visualmente inspecionadas: 5 de 9.
-- Artes pendentes: LinkedIn Alfresco/GED; LinkedIn Databook; Instagram e LinkedIn LGPD.
+- Artes utilizáveis e visualmente inspecionadas: 6 de 9.
+- Artes pendentes: LinkedIn Alfresco/GED; Instagram e LinkedIn LGPD.
 - Destino pronto nesta revisão: ARQ-224.
 - Destinos bloqueados por divergência de `og:url`: ARQ-181 e ARQ-195.
 - Publicações efetivas desta revisão: 0.
