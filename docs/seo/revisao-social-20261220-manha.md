@@ -1,5 +1,7 @@
 # Revisão social — 20/12/2026 — manhã
 
+> **Atualização de prioridade — 20/12/2026 às 10h BRT:** ARQ-225 passou a reserva não publicada. A fila ativa foi reorganizada para Alfresco/GED, databook de engenharia ARQ-224 e LGPD/DPO. A revisão consolidada está em [revisao-social-20261221-consolidada.md](./revisao-social-20261221-consolidada.md). Esta atualização não aprova nem publica nenhuma peça.
+
 **Estado:** lote preparado para revisão privada; **nenhuma publicação realizada em 20/12/2026**.  
 **Aprovação vigente:** somente o lote DPO ARQ-207 de 19/12/2026, já publicado e reconciliado. Este novo lote não herda aquela aprovação.
 
