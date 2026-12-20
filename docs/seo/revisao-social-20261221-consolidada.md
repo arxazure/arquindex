@@ -42,8 +42,10 @@ https://ecm.arquindex.com.br/?utm_source=instagram&utm_medium=organic_social&utm
 
 ### LinkedIn
 
-- Arte gerada `DAHeRdzahwI`, porém **rejeitada**: 1200 × 1200 e preview vazio.
-- Formato 1200 × 627 continua pendente. Não usar a arte rejeitada.
+- Arte anterior `DAHeRdzahwI` permanece **rejeitada** e não deve ser usada.
+- Nova recuperação: https://canva.link/hhzb41znlan9yx0
+- Design: `DAHeTwusmNM` — 1200 × 627 confirmado pelo Canva.
+- Estado: rascunho novo, não aprovado e não publicado; a inspeção visual completa ficou pendente porque o link público exigiu autenticação no navegador.
 - Hash: `4ecc48d4a4deb2c75397e041501388bbe944f8a214e06024c8dbbd30f544e434`
 
 ```text
@@ -146,7 +148,9 @@ https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/pedro-
 
 ### Instagram
 
-- Arte 1080 × 1350 pendente: geração interrompida por limite de créditos do Canva. Nenhuma imagem substituta foi usada.
+- Nova arte: https://canva.link/wrj84byxzhvq8o4
+- Design: `DAHeT5_BbL4` — 1080 × 1350 confirmado pelo Canva.
+- Estado: rascunho novo, não aprovado e não publicado; a inspeção visual completa ficou pendente porque o link público exigiu autenticação no navegador.
 - Hash: `b0b187f6798386e192ad29920b0d7981f548266dbcca124c5198ebdb6f4e1162`
 
 ```text
@@ -162,7 +166,9 @@ https://lgpd.arquindex.com.br/?utm_source=instagram&utm_medium=organic_social&ut
 
 ### LinkedIn
 
-- Arte 1200 × 627 pendente: geração interrompida por limite de créditos do Canva. Nenhuma imagem substituta foi usada.
+- Nova arte: https://canva.link/i1qfbcyk395v04n
+- Design: `DAHeTwjYJRE` — 1200 × 627 confirmado pelo Canva.
+- Estado: rascunho novo, não aprovado e não publicado; a inspeção visual completa ficou pendente porque o link público exigiu autenticação no navegador.
 - Hash: `f7e38c70a1820208e62d313d9ece972cfb9bb1b41d244a919f2c9a1f96e19437`
 
 ```text
@@ -214,8 +220,8 @@ A fila posterior a 21/12 é planejamento, não material aprovado nem pronto para
 
 ## Estado da fila
 
-- Artes utilizáveis e visualmente inspecionadas: 6 de 9.
-- Artes pendentes: LinkedIn Alfresco/GED; Instagram e LinkedIn LGPD.
+- Artes já utilizáveis e visualmente inspecionadas: 6 de 9.
+- Três novas artes foram geradas nas dimensões corretas; falta inspeção visual/aceite antes de classificá-las como utilizáveis.
 - Destino pronto nesta revisão: ARQ-224.
 - Destinos bloqueados por divergência de `og:url`: ARQ-181 e ARQ-195.
 - Publicações efetivas desta revisão: 0.
@@ -226,3 +232,11 @@ Não publicar lote parcial, não reutilizar arte rejeitada e não contar rascunh
 ## Atualização de revisão ARQ-224 — 20/12, 14h19 BRT
 
 A arte de LinkedIn ganhou uma prévia revisada visualmente em cópia separada 1200 × 627, no Canva. Título: “Databook de engenharia: rastreabilidade antes da entrega”. Faixa: “Desenhos • revisões • certificados • aceite”. O original DPO foi preservado. O Dot enviou as três versões exatas e as artes para aprovação conjunta de salvamento e publicação às 14h40 BRT de 21/12. A cópia permanece com edição não salva e o lote não foi publicado. Aguardar a decisão explícita; não recriar a arte ou reapresentar o mesmo lote em outra conversa. ARQ-181/195 continuam bloqueadas.
+
+
+## Recuperação limitada da rodada noturna — 20/12/2026, 20h40 BRT
+
+- Canva voltou a aceitar geração e produziu os três formatos antes pendentes: `DAHeTwusmNM`, `DAHeT5_BbL4` e `DAHeTwjYJRE`.
+- As dimensões foram confirmadas por API; a revisão visual completa não foi concluída porque o navegador público abriu uma tela de autenticação do Canva.
+- Nenhuma arte foi salva sobre design anterior, nenhuma peça foi aprovada e nenhuma publicação foi executada.
+- Reconciliado o dia 20/12: Instagram 0, LinkedIn 0 e Google Business 0 para esta revisão; não houve publicação parcial.
