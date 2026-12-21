@@ -345,3 +345,12 @@ Revalidação concluída para 56/56 nomes do manifesto: 55 NXDOMAIN; 1 host HTTP
 
 0 uploads, 0 submissões e 0 peças sociais. A fila do lote final registra canal “Não elegível”, data 07/12/2026, sem hash ou ID por inexistência de publicação. ARQ-007 e ARQ-099 permaneceram preservadas.
 
+
+
+## Revalidação parcial — rodada de mineração/databooks (21/12/2026, 14h35–14h39 BRT)
+
+- `databook-petrobras-elaboracao.arquindex.com.br` (ARQ-086): DNS publicado em 177.234.150.42, TLS 1.3 válido, HTTP 200 direto, canonical próprio, robots/sitemap válidos e URL listada; conteúdo e identidade renderizados em 390 e 1440 px sem overflow.
+- `databook.arquindex.com.br` (ARQ-167): DNS publicado em 177.234.150.42, TLS 1.3 válido, HTTP 200 direto, canonical próprio, robots/sitemap válidos e URL listada; mobile/desktop sem overflow. Revisão manual pendente para alerta automatizado de mojibake e ausência de og:url.
+- Evidência: workflow https://github.com/arxazure/arquindex/actions/runs/50859844451; artefato `17464015953`; digest `sha256:74c4c5a4188e56a739b19ec871650948205dd9b96735b584b1cb72519fa9572f`.
+- Escopo total do inventário permanece 56 raízes; esta passagem reconcilia 2 itens, não comprova revalidação simultânea dos 56.
+- Nenhuma criação de subdomínio, mudança de DNS, upload ou publicação social.
