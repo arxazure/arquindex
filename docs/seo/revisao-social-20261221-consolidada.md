@@ -250,3 +250,15 @@ A arte de LinkedIn ganhou uma prévia revisada visualmente em cópia separada 12
 - ARQ-183 tem overflow 512/390; ARQ-185 e ARQ-190 mantêm intenção genérica e `og:url` divergente.
 - Nenhuma nova arte foi criada e nenhuma publicação foi tentada para evitar pauta incompleta ou destino tecnicamente inadequado.
 - Estado da manhã: Instagram 0, LinkedIn 0 e Google Business 0; sem publicação parcial.
+
+
+## Reconciliação final — 21/12/2026, 20h47 BRT
+
+- Instagram: 0 publicações novas em 21/12 confirmadas por esta rotina.
+- LinkedIn: 0 publicações novas em 21/12 confirmadas por esta rotina.
+- Google Business: 0 publicações novas em 21/12 confirmadas por esta rotina; o post ARQ-207 de 19/12 não foi reenviado.
+- Não houve publicação parcial a recuperar.
+- ARQ-195 continua inelegível para divulgação: `og:url` diverge da canonical e a URL não está no sitemap.
+- ARQ-207 foi revalidada, mas não será reutilizada socialmente. A próxima melhoria é editorial e técnica, registrada em `especificacao-arq207-diferenciacao-dpo-20261221.md`, dependente de origem, backup, preview e novo material útil.
+- A pauta reservada de mineração permanece fora do pedido consolidado: Instagram/LinkedIn não foram geradas por limite do Canva e o rascunho GBP `DAHeYaGtXh0` tem erro textual e revisão visual pendente.
+- ARQ-224 permanece sem aprovação; `DAHeSVqUa3w` e `DAHeScw-WJ8` continuam distintos.
