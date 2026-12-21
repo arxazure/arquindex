@@ -354,3 +354,12 @@ Revalidação concluída para 56/56 nomes do manifesto: 55 NXDOMAIN; 1 host HTTP
 - Evidência: workflow https://github.com/arxazure/arquindex/actions/runs/50859844451; artefato `17464015953`; digest `sha256:74c4c5a4188e56a739b19ec871650948205dd9b96735b584b1cb72519fa9572f`.
 - Escopo total do inventário permanece 56 raízes; esta passagem reconcilia 2 itens, não comprova revalidação simultânea dos 56.
 - Nenhuma criação de subdomínio, mudança de DNS, upload ou publicação social.
+
+
+## Revalidação parcial — governança e DPO (21/12/2026, 20h44–20h47 BRT)
+
+Cinco raízes do inventário foram revalidadas: `vantagens-contratar-dpo-terceirizado-empresa` (ARQ-094), `vantagens-contratar-dpo-terceirizado` (ARQ-207), `dpo-terceirizado-funciona-brasil` (ARQ-179), `dpo` (ARQ-180) e `lgpd` (ARQ-195). Todas resolveram em 177.234.150.42, apresentaram TLS 1.3 válido, HTTP 200 direto, canonical própria, identidade/WhatsApp e renderização 390/390 e 1440/1440 sem overflow. ARQ-094 está no sitemap da própria raiz; as outras quatro não. Todas as cinco declararam `og:url=https://www.arquindex.com.br/index-seo.html`, divergente da canonical.
+
+Evidência: workflow https://github.com/arxazure/arquindex/actions/runs/50928136389; artefato `17492039856`; digest `sha256:8b6b879aad1113412dc7b8809ee353b75bce93a7b4af91c14ee98623e3e9bd4b`.
+
+Esta passagem confirma 5 das 56 raízes, não cobertura total. Nenhum DNS, subdomínio, sitemap ou conteúdo de produção foi alterado.
