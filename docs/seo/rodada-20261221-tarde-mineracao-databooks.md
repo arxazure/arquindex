@@ -50,3 +50,8 @@ Localizar a origem de ARQ-086 e comprovar acesso de escrita, backup restaurável
 - O conector Google Business continua conectado à conta correta `locations/2344229015359741158`, mas a leitura de posts permanece pausada pelo limite Windsor (11 contas conectadas no plano Free). Nenhum plano foi alterado, nenhuma conta desconectada e nenhuma nova tentativa de publicação foi feita.
 - Canva: Instagram e LinkedIn falharam com `quota_exceeded`; não houve repetição nem compra. O rascunho Google Business concluiu como `DAHeYaGtXh0` (1200×900), porém o texto extraído contém “Checklist daversão certa” e não passou por revisão visual completa. Não é arte pronta nem aprovada.
 - O lote reservado continua incompleto: não foi incluído na revisão consolidada e não foi publicado.
+
+
+## Capture Site
+
+Revalidado em 21/12/2026 na rodada da tarde: projeto `appgprj_6ac67fe07cf881918d15facc73386f57` ativo em Cloudflare, versão 22, URL pública https://arquindex-captura-online.arquindex-ex-2480.chatgpt.site. Continua sem preview, credencial de origem ou papel de edição na sessão; nenhuma mudança editorial foi aplicada e não se declarou novo deploy.
