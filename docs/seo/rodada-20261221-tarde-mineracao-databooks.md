@@ -43,3 +43,10 @@ A pauta reservada “Da ordem de compra ao registro de inspeção: sua equipe en
 ## Próximo passo seguro
 
 Localizar a origem de ARQ-086 e comprovar acesso de escrita, backup restaurável e preview. Só então aplicar a especificação, validar HTTP 200/canonical/conteúdo/mobile/sitemap e, depois de artes distintas e aprovação exata, liberar o lote social.
+
+
+## Reconciliação de conectores e artes — 14h42–14h45 BRT
+
+- O conector Google Business continua conectado à conta correta `locations/2344229015359741158`, mas a leitura de posts permanece pausada pelo limite Windsor (11 contas conectadas no plano Free). Nenhum plano foi alterado, nenhuma conta desconectada e nenhuma nova tentativa de publicação foi feita.
+- Canva: Instagram e LinkedIn falharam com `quota_exceeded`; não houve repetição nem compra. O rascunho Google Business concluiu como `DAHeYaGtXh0` (1200×900), porém o texto extraído contém “Checklist daversão certa” e não passou por revisão visual completa. Não é arte pronta nem aprovada.
+- O lote reservado continua incompleto: não foi incluído na revisão consolidada e não foi publicado.
