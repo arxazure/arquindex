@@ -1,0 +1,79 @@
+name: Auditoria tecnica mineracao databooks 2026-12-21 tarde
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/auditoria-mineracao-databooks-20261221-tarde.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - run: |
+          pip install requests beautifulsoup4 playwright
+          python -m playwright install chromium
+      - name: Auditar seis URLs de mineracao e databooks sem escrita
+        run: |
+          python - <<'PY'
+          import json,socket,ssl,requests
+          from bs4 import BeautifulSoup
+          from playwright.sync_api import sync_playwright
+          urls=[
+            ["ARQ-086","https://databook-petrobras-elaboracao.arquindex.com.br/"],
+            ["ARQ-167","https://databook.arquindex.com.br/"],
+            ["ARQ-215","https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/"],
+            ["ARQ-046","https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/nova-lima/"],
+            ["ARQ-047","https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/belo-horizonte/"],
+            ["ARQ-049","https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/contagem/"]
+          ]
+          out=[]; headers={"User-Agent":"ArquindexAudit/2026-12-21-tarde"}
+          for arq,url in urls:
+            host=url.split('/')[2]; item={"id":arq,"url":url,"host":host}
+            try:item["dns"]=sorted({x[4][0] for x in socket.getaddrinfo(host,443,type=socket.SOCK_STREAM)})
+            except Exception as e:item["dns_error"]=repr(e)
+            try:
+              ctx=ssl.create_default_context()
+              with socket.create_connection((host,443),timeout=15) as raw:
+                with ctx.wrap_socket(raw,server_hostname=host) as s:item["tls"]={"valid":True,"version":s.version(),"not_after":s.getpeercert().get("notAfter")}
+            except Exception as e:item["tls"]={"valid":False,"error":repr(e)}
+            try:
+              r=requests.get(url,timeout=30,allow_redirects=True,headers=headers)
+              s=BeautifulSoup(r.content,"html.parser",from_encoding=r.encoding)
+              links=[a.get("href") or "" for a in s.select("a[href]")]; body=s.get_text(" ",strip=True)
+              canon=[x.get("href") for x in s.select('link[rel~="canonical"]') if x.get("href")]
+              desc=s.select_one('meta[name="description"]'); robots=s.select_one('meta[name="robots"]'); og=s.select_one('meta[property="og:url"]')
+              item["page"]={"status":r.status_code,"final_url":r.url,"title":s.title.get_text(" ",strip=True) if s.title else None,"h1":[x.get_text(" ",strip=True) for x in s.select("h1")],"description":desc.get("content") if desc else None,"canonicals":canon,"canonical_self":canon==[url],"og_url":og.get("content") if og else None,"meta_robots":robots.get("content") if robots else None,"words":len(body.split()),"forms":len(s.select("form")),"logo":any("arquindex" in ((x.get("alt") or "")+(x.get("src") or "")).lower() for x in s.select("img")),"nav":bool(s.select_one("nav")),"whatsapp":any("wa.me" in x or "whatsapp" in x.lower() for x in links),"proposal_links":sum(any(k in x.lower() for k in ["orcamento","proposta","agendamento"]) for x in links),"utm_links":sum("utm_" in x for x in links),"internal_links":sum(host in x or x.startswith("/") for x in links),"jsonld":len(s.select('script[type="application/ld+json"]'))}
+              for name,path in [("robots","robots.txt"),("sitemap","sitemap.xml")]:
+                rr=requests.get("https://"+host+"/"+path,timeout=30,allow_redirects=True,headers=headers)
+                item[name]={"status":rr.status_code,"final_url":rr.url}
+                if name=="sitemap":item[name]["mentions_url"]=url in rr.text
+            except Exception as e:item["http_error"]=repr(e)
+            out.append(item)
+          with sync_playwright() as p:
+            b=p.chromium.launch(headless=True)
+            for item in out:
+              item["viewports"]={}
+              for name,w,h in [("mobile",390,844),("desktop",1440,900)]:
+                page=b.new_page(viewport={"width":w,"height":h})
+                page.route("**/*",lambda route:route.abort() if route.request.resource_type in {"image","media","font"} else route.continue_())
+                try:
+                  resp=page.goto(item["url"],wait_until="commit",timeout=30000);page.wait_for_timeout(2500)
+                  item["viewports"][name]=page.evaluate("""() => {const d=document.documentElement,b=document.body,sw=Math.max(d.scrollWidth,b.scrollWidth);return {clientWidth:d.clientWidth,scrollWidth:sw,overflow:sw>d.clientWidth+1,h1:[...document.querySelectorAll('h1')].map(x=>x.innerText.trim()),canonicals:[...document.querySelectorAll('link[rel~="canonical"]')].map(x=>x.href),title:document.title,forms:document.querySelectorAll('form').length,logo:!![...document.images].find(x=>/arquindex/i.test(x.alt||x.src)),nav:!!document.querySelector('nav'),whatsapp:!!document.querySelector('a[href*="wa.me"],a[href*="whatsapp"]'),mojibake:/Ã.|Â.|�/.test(document.body.innerText)}}""")
+                  item["viewports"][name]["status"]=resp.status if resp else None
+                except Exception as e:item["viewports"][name]={"error":repr(e)}
+                page.close()
+            b.close()
+          with open("auditoria-mineracao-databooks-20261221-tarde.json","w",encoding="utf-8") as f:json.dump(out,f,ensure_ascii=False,indent=2)
+          print(json.dumps(out,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: auditoria-mineracao-databooks-20261221-tarde
+          path: auditoria-mineracao-databooks-20261221-tarde.json
