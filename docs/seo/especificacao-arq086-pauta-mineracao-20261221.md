@@ -87,3 +87,11 @@ Consulte o guia técnico da Arquindex.
 3. **Google Business 1200×900:** cartão de conferência com índice mestre, revisão, estado e pendência; composição diferente das demais.
 
 Não usar a arte ARQ-224, `DAHeSVqUa3w` ou `DAHeScw-WJ8`. Não usar a referência histórica de curso como oferta ou CTA.
+
+
+## Estado das artes em 21/12/2026
+
+- Instagram: não gerada — Canva `quota_exceeded`.
+- LinkedIn: não gerada — Canva `quota_exceeded`.
+- Google Business: rascunho `DAHeYaGtXh0`, 1200×900, https://www.canva.com/d/YbX2onPhDanbRmg. O texto extraído mostrou “Checklist daversão certa”; a arte não passou por revisão visual completa e não deve ser submetida à aprovação nem publicada.
+- Nenhuma arte da ARQ-224 foi reutilizada.
