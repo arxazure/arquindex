@@ -240,3 +240,13 @@ A arte de LinkedIn ganhou uma prévia revisada visualmente em cópia separada 12
 - As dimensões foram confirmadas por API; a revisão visual completa não foi concluída porque o navegador público abriu uma tela de autenticação do Canva.
 - Nenhuma arte foi salva sobre design anterior, nenhuma peça foi aprovada e nenhuma publicação foi executada.
 - Reconciliado o dia 20/12: Instagram 0, LinkedIn 0 e Google Business 0 para esta revisão; não houve publicação parcial.
+
+
+## Rodada da manhã — 21/12/2026, 08h40 BRT — digitalização/OCR
+
+- Foram avaliadas ARQ-182, ARQ-183, ARQ-185, ARQ-190, ARQ-192 e ARQ-200.
+- ARQ-200 seria o destino natural para a pauta sobre amostragem e qualidade de OCR, mas permanece bloqueada: `og:url` divergente, raiz ausente do sitemap, alerta de mojibake no viewport móvel e ausência de formulário/UTM.
+- ARQ-182 e ARQ-192 expõem listagem de diretório e não são elegíveis.
+- ARQ-183 tem overflow 512/390; ARQ-185 e ARQ-190 mantêm intenção genérica e `og:url` divergente.
+- Nenhuma nova arte foi criada e nenhuma publicação foi tentada para evitar pauta incompleta ou destino tecnicamente inadequado.
+- Estado da manhã: Instagram 0, LinkedIn 0 e Google Business 0; sem publicação parcial.
