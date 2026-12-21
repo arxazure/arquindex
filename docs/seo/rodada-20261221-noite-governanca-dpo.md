@@ -47,3 +47,8 @@ ARQ-094 já oferece o conteúdo específico que faltava ao cluster: contrato, ro
 - Nenhuma nova publicação social; ARQ-207 de 19/12 não foi editada, duplicada ou republicada.
 - Sem aprovação exata para novo lote em 21/12; recuperação noturna não executada porque não houve falha transitória nem publicação parcial.
 - ARQ-099 e ARQ-224 preservadas.
+
+
+## Capture Site
+
+Revalidado na rodada noturna: projeto `appgprj_6ac67fe07cf881918d15facc73386f57` ativo em Cloudflare, versão 22, URL pública https://arquindex-captura-online.arquindex-ex-2480.chatgpt.site. A sessão continua sem preview, credencial de origem ou papel de edição; nenhuma mudança foi aplicada e não se declarou novo deploy.
