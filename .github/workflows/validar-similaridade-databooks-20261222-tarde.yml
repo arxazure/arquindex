@@ -1,0 +1,45 @@
+name: Validar similaridade Databooks 2026-12-22 tarde
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [master]
+    paths:
+      - '.github/workflows/validar-similaridade-databooks-20261222-tarde.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - run: pip install requests beautifulsoup4
+      - name: Comparar conteúdo original sem escrita
+        run: |
+          python - <<'PY'
+          import json,re,hashlib,requests
+          from bs4 import BeautifulSoup
+          from difflib import SequenceMatcher
+          urls={
+            "ARQ-217":"https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/vespasiano/",
+            "ARQ-218":"https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/ibirite/"
+          }
+          out={}
+          for k,u in urls.items():
+            r=requests.get(u,timeout=30,headers={"User-Agent":"ArquindexSimilarityAudit/2026-12-22"})
+            s=BeautifulSoup(r.content,"html.parser")
+            for x in s.select("script,style,nav,header,footer"): x.decompose()
+            text=re.sub(r"\s+"," ",s.get_text(" ",strip=True)).lower()
+            neutral=re.sub(r"vespasiano|ibirité|ibirite","{cidade}",text)
+            out[k]={"status":r.status_code,"words":len(text.split()),"sha256":hashlib.sha256(text.encode()).hexdigest(),"neutral_sha256":hashlib.sha256(neutral.encode()).hexdigest(),"text":neutral}
+          ratio=SequenceMatcher(None,out["ARQ-217"]["text"],out["ARQ-218"]["text"]).ratio()
+          for v in out.values(): v.pop("text")
+          result={"pages":out,"similarity_city_neutralized":round(ratio,6)}
+          open("similaridade-databooks-20261222-tarde.json","w").write(json.dumps(result,ensure_ascii=False,indent=2))
+          print(json.dumps(result,ensure_ascii=False,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: similaridade-databooks-20261222-tarde
+          path: similaridade-databooks-20261222-tarde.json
