@@ -34,11 +34,11 @@ As três permanecem **preparadas, não publicadas**. Não houve sitemap enviado,
 
 ## Divulgação e deduplicação
 
-Nenhuma pauta foi publicada. A página mais madura para pauta técnica é ARQ-102, mas falta arte nova aprovada no padrão visual de 21/12 e aprovação exata de texto, imagem e destino por canal. ARQ-159 e o pilar não devem gerar nova peça enquanto `og:url`, sitemap e revisão de texto estiverem pendentes. ARQ-007, ARQ-099 e o lote DPO ARQ-207 foram preservados sem republicação.
+Nenhuma pauta foi publicada. A página mais madura para pauta técnica é ARQ-102. O Canva devolveu `quota_exceeded` na primeira arte; não houve repetição, imagem substituta ou publicação incompleta. Textos exatos, destinos e três conceitos visuais distintos foram registrados em https://github.com/arxazure/arquindex/blob/master/docs/seo/revisao-social-20261222-manha.md, ainda sem solicitação de aprovação porque as artes não estão prontas. ARQ-159 e o pilar não devem gerar nova peça enquanto `og:url`, sitemap e revisão de texto estiverem pendentes. ARQ-007, ARQ-099 e o lote DPO ARQ-207 foram preservados sem republicação.
 
 ## Estado
 
 - **Auditoria:** concluída e comprovada.
 - **Produção:** 0 alterações.
-- **Social:** 0 publicações; nenhuma aprovação presumida.
+- **Social:** 0 publicações; nenhuma aprovação presumida; rascunhos exatos registrados no commit `e1c301d720cc1d36c84fa8ffcdb782e24b4eb817`.
 - **Indexação/ranking/leads:** não verificados e não alegados.
