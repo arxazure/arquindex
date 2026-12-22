@@ -51,6 +51,7 @@ Todas permanecem **preparadas, não publicadas**, por falta de origem individual
 - Nenhuma arte foi criada ou alterada; o bloqueio de créditos do Canva já registrado pela manhã não foi repetido.
 - ARQ-224 permaneceu pendente; não houve postagem fora do horário proposto, mistura entre DAHeSVqUa3w e DAHeScw-WJ8, imagem substituta ou tentativa de compensar cota.
 - Instagram, LinkedIn e Google Business: **não publicados nesta rodada**.
+- Revisão consolidada atualizada: https://github.com/arxazure/arquindex/blob/master/docs/seo/revisao-social-20261222-consolidada.md
 - ARQ-207 e o post GBP anteriormente `PROCESSING` foram preservados sem repostagem.
 
 ## Estado
