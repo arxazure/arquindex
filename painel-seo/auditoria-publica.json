@@ -1,14 +1,15 @@
 {
-  "generated_at": "2026-12-22T17:34:44.968803+00:00",
+  "generated_at": "2026-12-23T17:20:26.327434+00:00",
   "source": "Live public HTML + sitemap.xml; not Google Search Console",
-  "sitemap_status": "<urlopen error timed out>",
+  "sitemap_status": "ok",
   "scanned": 1,
   "issues_count": 1,
   "issues": [
     {
       "url": "https://www.arquindex.com.br/",
       "issues": [
-        "Falha ao acessar URL: <urlopen error timed out>"
+        "Meta description ausente",
+        "Canonical ausente"
       ]
     }
   ],
@@ -16,8 +17,14 @@
     {
       "url": "https://www.arquindex.com.br/",
       "issues": [
-        "Falha ao acessar URL: <urlopen error timed out>"
-      ]
+        "Meta description ausente",
+        "Canonical ausente"
+      ],
+      "status": 200,
+      "final_url": "https://www.arquindex.com.br/",
+      "title": "Arquindex | Digitalização de Documentos, Gestão Documental, LGPD e Databooks em Belo Horizonte | Arquindex",
+      "description": "",
+      "canonical": ""
     }
   ]
 }
