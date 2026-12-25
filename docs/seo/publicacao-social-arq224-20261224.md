@@ -50,3 +50,7 @@ Botão Saiba mais: https://www.arquindex.com.br/seo-regional/gestao-documental-e
 
 ## Validação posterior
 A página de destino foi revalidada em 22/12 (HTTP 200 e CTA). Em 24/12, o LinkedIn exibe o texto e a imagem e URL curta https://lnkd.in/dJbDxkCz; a tentativa de abrir a intersticial por busca foi indisponível, então atribuição por UTM não está confirmada. Não editar o post. O Google Business permanece em processamento; conferir ID antes de considerar sucesso ou qualquer nova tentativa. Nenhuma campanha paga ou mudança no site realizada.
+
+## Reconciliação pública — 25/12/2026 à noite (Brasília)
+
+Google Business: **publicação visível no perfil oficial**. [Evidência pública no Google Maps](https://www.google.com/maps/place/Arquindex+em+BH+Digitaliza%C3%A7%C3%A3o+de+Documentos/@-19.9618995,-43.946346,17z/data=!3m1!4b1!4m6!3m5!1s0xa697ec0aa05999:0xbf559f003f86ef88!8m2!3d-19.9618995!4d-43.946346!16s%2Fg%2F11bbt3czf2), seção “Do proprietário”; texto da versão aprovada e botão “Saiba mais” conferidos. ID de envio registrado: `8035046559732509094` (o Maps não exibiu o ID no cartão). Href observado: https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/pedro-leopoldo/?utm_source=google&utm_medium=organic_local&utm_campaign=databook_engenharia_pedro_leopoldo_20261222&utm_content=business_profile_post. O painel exibiu o domínio sem www; rota e pares UTM conferem com o registro. Não foi validada a cadeia final nesta consulta; atribuição não confirmada. Nenhum reenvio, edição ou nova postagem.
