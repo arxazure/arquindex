@@ -66,3 +66,11 @@ Não inserir preço. ARQ-213 exibe “a partir de R$ 399/mês”, mas a oferta a
 - links internos válidos;
 - sitemap atualizado somente após deploy;
 - nenhuma publicação social antes de conteúdo novo validado e aprovação exata.
+
+## Complemento de 26/12 — exemplo de decisão, sem copiar ARQ-094
+
+Uma empresa recebe pedidos de titulares por três caixas de e-mail, mas não sabe quem assume um caso quando o responsável está ausente. Antes de escolher um modelo interno ou externo, faça um teste com uma solicitação fictícia: quem recebe, quem encaminha para a área responsável e quem registra a resposta? Se a lacuna for cobertura ou coordenação, compare os modelos pela disponibilidade, acesso às áreas e capacidade de manter o registro. Se a lacuna for falta de decisão interna, contratar um encarregado externo não resolve sozinho. O cenário é ilustrativo, não é uma regra de obrigatoriedade nem um caso de cliente.
+
+O bloco da ARQ-207 deve responder à **decisão de contratação**. O checklist detalhado de contrato, rotina e indicadores permanece na ARQ-094: use um único link contextual, “O que definir no contrato e na rotina do DPO”, após confirmar HTTP, canonical e escopo. Não remanejar CTAs ou URLs e não copiar o checklist entre páginas. Fonte de enquadramento do papel do encarregado: [guia oficial da ANPD](https://www.gov.br/anpd/pt-br/assuntos/noticias/anpd-lanca-guia-sobre-atuacao-do-encarregado). Autoria proposta: Equipe Arquindex; revisão institucional antes de publicar.
+
+Aceite adicional: verificar no diff que a promessa genérica foi substituída por critérios operacionais, e que nenhuma garantia de conformidade, preços históricos ou promessa de transferência de responsabilidade foi inserida. Manter esta mudança como rascunho até confirmar origem, backup/restauração e preview. O post já confirmado de ARQ-207 não deve ser editado nem reenviado.
