@@ -1,18 +1,18 @@
 # Publicação social — 26/12/2026, noite (Brasília)
 
-As nove peças originais foram aprovadas em conjunto por Marina Lopes, com publicação imediata às 22h17 BRT. Execução concluída após aprovação. Destinos: Instagram @arquindex, LinkedIn Arquindex BH e Google Business Arquindex em BH. Cada tópico tem sua própria arte e versão por perfil. Todos os nove envios foram aceitos; seis publicações confirmadas pelas plataformas, três posts de Google Business em processamento. Não reenviar qualquer item deste lote.
+As nove peças originais foram aprovadas em conjunto por Marina Lopes, com publicação imediata às 22h17 BRT. Execução concluída após aprovação. Destinos: Instagram @arquindex, LinkedIn Arquindex BH e Google Business Arquindex em BH. Cada tópico tem sua própria arte e versão por perfil. Todos os nove envios foram aceitos; seis publicações confirmadas no primeiro registro; Google Business foi confirmado publicamente em 27/12 para os três posts. Não reenviar qualquer item deste lote.
 
 | Tema | Instagram (media ID) | LinkedIn (share ID) | Google Business (local post ID) | Destino aprovado |
 |---|---|---|---|---|
-| 1/3 — Alfresco ECM | 18507272461105811 — publicado pela API | [7542760953826938880](https://www.linkedin.com/feed/update/urn:li:share:7542760953826938880/) — público verificado | 2722266519261631764 — PROCESSING | https://instalaralfresco.arquindex.com.br/ |
-| 2/3 — Databooks de mineração | 17874790962661111 — publicado pela API | [7542760961271840768](https://www.linkedin.com/feed/update/urn:li:share:7542760961271840768/) — público verificado | 5128392312000565696 — PROCESSING | https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/contagem/ |
-| 3/3 — LGPD e governança | 18132758974919515 — publicado pela API | [7542760967760281600](https://www.linkedin.com/feed/update/urn:li:share:7542760967760281600/) — público verificado | 8731850589176717873 — PROCESSING | https://www.arquindex.com.br/lgpd-consultoria.html |
+| 1/3 — Alfresco ECM | 18507272461105811 — publicado pela API | [7542760953826938880](https://www.linkedin.com/feed/update/urn:li:share:7542760953826938880/) — público verificado | 2722266519261631764 — público conferido em 27/12 | https://instalaralfresco.arquindex.com.br/ |
+| 2/3 — Databooks de mineração | 17874790962661111 — publicado pela API | [7542760961271840768](https://www.linkedin.com/feed/update/urn:li:share:7542760961271840768/) — público verificado | 5128392312000565696 — público conferido em 27/12 | https://www.arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/contagem/ |
+| 3/3 — LGPD e governança | 18132758974919515 — publicado pela API | [7542760967760281600](https://www.linkedin.com/feed/update/urn:li:share:7542760967760281600/) — público verificado | 8731850589176717873 — público conferido em 27/12 | https://www.arquindex.com.br/lgpd-consultoria.html |
 
 ## Evidências e ressalvas
 
 - LinkedIn: os três links públicos foram abertos e confirmaram texto, autoria da página e presença de imagem. Não foi verificado o destino final de cada link encurtado nesta rodada.
 - Instagram: a plataforma retornou ID de mídia para as três postagens; artes com conteúdo gerado por IA identificadas na solicitação.
-- Google Business: os três resultados POST retornaram PROCESSING; não equivale a visibilidade pública. Consulta de leitura Windsor continua limitada pelo plano exibido (10 fontes conectadas), apesar do upgrade informado; não desconectar, não contratar nem reenviar. Reconciliar visibilidade no perfil Maps pela próxima rodada. Botão Saiba mais, URL aprovada por tópico.
+- Google Business: os três resultados POST retornaram PROCESSING; não equivale a visibilidade pública. Consulta de leitura Windsor continua limitada pelo plano exibido (10 fontes conectadas), apesar do upgrade informado; não desconectar, não contratar nem reenviar. Visibilidade reconciliada abaixo. Botão Saiba mais, URL aprovada por tópico.
 - Não houve alteração de site, sitemap, indexação ou anúncio pago. Os lotes ARQ-224 e ARQ-225, visíveis desde 25/12, não foram reenviados. O conjunto novo substitui as propostas de pauta social não publicadas de Alfresco, mineração e LGPD nos rascunhos de 25–26/12.
 
 ## Legendas exatas
