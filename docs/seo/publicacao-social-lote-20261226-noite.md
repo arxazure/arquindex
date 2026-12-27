@@ -57,3 +57,15 @@ https://www.arquindex.com.br/lgpd-consultoria.html
 Google Business: Organize os registros de privacidade para que sua equipe possa consultar quem recebeu o pedido do titular, quem avaliou e onde está a resposta. A Arquindex apoia o diagnóstico e a organização documental conforme o escopo da empresa.
 
 CTA LEARN_MORE: https://www.arquindex.com.br/lgpd-consultoria.html
+
+## Reconciliação pública — 27/12/2026, manhã (Brasília)
+
+As três atualizações foram localizadas em “Últimas postagens” no [perfil oficial no Google Maps](https://www.google.com/maps?cid=13787100657679265672). Os textos correspondem integralmente às legendas acima. Os botões “Saiba mais” exibiram os destinos abaixo, sem parâmetros. A interface apresentou o domínio institucional sem www para os dois caminhos em www; não se inferiu divergência de href bruto nem se confirmou a cadeia final nesta consulta. Identificação feita por texto e rota, não por ID exposto no Maps. A mídia original não foi comparada byte a byte.
+
+| Tema | ID no retorno de envio | Visibilidade pública | Destino exibido |
+|---|---|---|---|
+| Alfresco | 2722266519261631764 | confirmado | instalaralfresco.arquindex.com.br/ |
+| Mineração | 5128392312000565696 | confirmado | arquindex.com.br/seo-regional/gestao-documental-ecm-databooks/contagem/ |
+| LGPD | 8731850589176717873 | confirmado | arquindex.com.br/lgpd-consultoria.html |
+
+Fechamento do lote de 26/12: nove publicações confirmadas, sendo três Instagram por retorno de mídia (permalinks não confirmados), três LinkedIn por consulta pública e três Google Business por consulta pública. Nenhuma é um novo envio de 27/12. Não reenviar. Não houve edição, anúncio ou atribuição UTM confirmada.
