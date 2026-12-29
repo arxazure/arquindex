@@ -95,3 +95,23 @@ Não usar a arte ARQ-224, `DAHeSVqUa3w` ou `DAHeScw-WJ8`. Não usar a referênci
 - LinkedIn: não gerada — Canva `quota_exceeded`.
 - Google Business: rascunho `DAHeYaGtXh0`, 1200×900, https://www.canva.com/d/YbX2onPhDanbRmg. O texto extraído mostrou “Checklist daversão certa”; a arte não passou por revisão visual completa e não deve ser submetida à aprovação nem publicada.
 - Nenhuma arte da ARQ-224 foi reutilizada.
+
+## 29/12 — complemento alternativo: um certificado, dois lotes
+
+O exemplo OC 024/CV-014/INSP-031 acima já foi usado na pauta publicada de 26/12 com destino ARQ-049. Preserve o histórico, mas não volte a submeter aqueles textos ou a mesma arte. Esta alternativa responde a outra pergunta: **como registrar um certificado que cobre mais de um lote sem criar cópias concorrentes?**
+
+No exemplo fictício, o certificado CERT-017 identifica explicitamente os lotes LT-12 e LT-13. Guarde um registro documental controlado para CERT-017 e vincule os dois lotes a ele. Um terceiro lote, LT-14, aparece só na ordem de compra: mantenha-o como “cobertura não demonstrada” e encaminhe a dúvida para quem valida a documentação técnica. Se o emissor mandar uma correção, não deduza que ela vale para os mesmos lotes; compare o alcance declarado e preserve o histórico.
+
+| Item | Evidência esperada |
+|---|---|
+| LT-12, LT-13 | Ambos aparecem no certificado, com vínculo ao mesmo registro/versionamento |
+| LT-14 | Sem vínculo de cobertura; pendência com responsável e critério de encerramento |
+| Certificado substituído | Registro da revisão e da decisão sobre os lotes abrangidos, sem apagar o histórico |
+
+Referência geral: [ISO 10013:2021 — orientação sobre informação documentada](https://www.iso.org/standard/10013), consultada em 29/12/2026. O exemplo é editorial, não interpretação normativa ou liberação de engenharia. Autoria proposta: Equipe Arquindex; revisão técnica antes de publicar. Link de serviço candidato: [montagem de databooks](https://databook.arquindex.com.br/) (QA registrado em 28/12, nova verificação antes de publicar). Preservar a ressalva de não afiliação; não citar marcas nas peças.
+
+- **Instagram:** “Um certificado cobre dois lotes? Registre um documento controlado e ligue os dois lotes a ele. Se um terceiro lote não aparece no certificado, trate como pendência. #Databook #Mineração #Arquindex”
+- **LinkedIn:** “No exemplo fictício, CERT-017 identifica LT-12 e LT-13. Os dois apontam para a mesma evidência. LT-14 aparece só na ordem de compra e precisa de análise, não de uma cópia do certificado. O índice mostra cobertura documental; não libera o lote.”
+- **Google Business:** “Se um certificado abrange mais de um lote, anote quais lotes constam no documento e registre lacunas separadamente. Conheça a organização de databooks da Arquindex.” Botão candidato: Saiba mais.
+
+Artes distintas, ainda só em briefing: IG certificado e etiquetas em mesa de conferência; LI diagrama sobre foto ilustrativa de bancada, Evidência → Lotes → Pendência; GBP operador conferindo ficha e etiquetas. Azul-marinho/branco/azul elétrico, logo oficial a validar e texto legível no celular. Preferir destino sem referência de cliente no host para a divulgação, desde que o serviço e a prévia estejam validados; não usar a ARQ-049 de novo só para trocar o ângulo. Sem URL social liberada, arte final, aprovação ou envio.
