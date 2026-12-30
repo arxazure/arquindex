@@ -23,3 +23,19 @@ Destino candidato: https://instalaralfresco.arquindex.com.br/. Rotas com UTM dev
 - Google Business: “Vai migrar um repositório Alfresco? Teste em homologação se os documentos certos aparecem para os perfis autorizados e se as versões continuam recuperáveis. Registre as exceções antes da virada.” Botão candidato “Saiba mais”. Arte quadrada: Perfil → Resultado esperado → Evidência; cartão de revisão técnica.
 
 Sem mídia aprovada, nova publicação, hash de mídia ou ID. Não usar artes de permissões e versões de outro lote como substitutas. Não reabrir os lotes ARQ-207, ARQ-224 ou ARQ-225.
+
+## 30/12 — complemento de diagnóstico: abre pelo ID, mas some na busca
+
+O teste de permissões da pauta acima já foi usado no lote de 26/12; não reenviar. O caso abaixo é diferente e complementa o aceite sem duplicar o manual: **busca por metadado e busca no conteúdo devolvem o mesmo resultado?**
+
+Em homologação, com um perfil autorizado, abra o arquivo sintético pelo ID confirmado. Procure-o pelo código gravado em um campo de metadados e, separadamente, por um termo conhecido que exista no texto. Registre as três respostas, horário e versão. Se abrir pelo ID e responder por metadado, mas não por termo interno, confirme primeiro se o arquivo tem texto legível, se a consulta é compatível e se o índice já teve tempo de atualizar. Encaminhe a divergência à equipe responsável; não conclua que o arquivo desapareceu ou que precisa ser reimportado. A reexecução de ingestão pode duplicar o registro.
+
+Exemplo fictício: EQ-071 aparece ao buscar pelo identificador, mas a palavra “calibração” não retorna o PDF. Compare a camada de texto e registre o resultado para diagnóstico. Não execute reparo ou reindexação em produção a partir dessa amostra.
+
+Fonte primária: [Hyland — Troubleshooting de Alfresco Search Community 5.9](https://docs.hyland.com/r/Alfresco/Alfresco-Search-Community/5.9/Alfresco-Search-Community/Using/Troubleshooting?contentId=AOIoYi74G_XQy5bz_edORA), para a distinção entre metadado pesquisável e texto extraído nessa versão. Não presumir serviços ou comandos iguais em 5.2 ou em instalações com Solr. Link contextual candidato: [manual existente de diagnóstico](https://arquindex-capture-doc-ocr-scan.arquindex-capture.stream/manuais/alfresco/erros-alfresco-diagnostico-solucoes/), sem copiar seu conteúdo. Autoria proposta: Equipe Arquindex, revisão técnica e preview antes de publicar.
+
+- **Instagram:** “O documento abre pelo ID, mas não aparece pelo texto? Teste código e termo interno separadamente. Registre o resultado antes de reimportar. #Alfresco #GED #Arquindex”
+- **LinkedIn:** “No teste fictício EQ-071, a busca por metadado localiza o PDF; a busca por ‘calibração’ não. Cheque a camada de texto, a consulta e a atualização do índice. Não assuma ausência de arquivo nem repita a ingestão sem diagnóstico.”
+- **Google Business:** “Na homologação do Alfresco, teste a recuperação pelo identificador, pelos metadados e pelo conteúdo do arquivo. Conheça o serviço de implantação da Arquindex.” Botão candidato: Saiba mais.
+
+Destino candidato ARQ-076, condicionado a prévia, CTA e revisão do pacote. Artes distintas, ainda em briefing: IG terminal de consulta ilustrativo com três cartões; LI mesa de diagnóstico com matriz ID → Código → Texto; GBP operador examinando PDF em tela fictícia com fluxo Localizar → Comparar → Registrar. Logo oficial a validar; azul-marinho, branco e azul elétrico. Sem arte exportada, aprovação ou envio.
