@@ -23,3 +23,18 @@ Link contextual candidato: [escopo e rotina do encarregado](https://vantagens-co
 - **Google Business:** “No teste de recuperação de acervo, confira se os arquivos voltaram com os vínculos e acessos esperados. Conheça a consultoria LGPD da Arquindex e avalie o escopo necessário.” Botão candidato: Saiba mais.
 
 Artes propostas, distintas: IG foto ilustrativa de estação de arquivo com fluxo Arquivo → Vínculo → Reteste; LI bancada técnica com comparação dossiê/índice e pendência; GBP close de ficha documental com sequência Amostra → Conferência → Evidência. Sem selo ANPD, logo oficial apenas se verificado; azul-marinho, branco e azul elétrico, leitura em celular. Não há arte exportada, aprovação, envio nem URL social liberada.
+
+## 30/12 — complemento: quem confirma a retomada do fluxo documental?
+
+Enriquecimento da mesma pauta, sem artigo paralelo. Separe o encerramento do teste técnico da aceitação pela área que usa o acervo. A equipe técnica registra quais arquivos e metadados foram recuperados, em que ambiente e com quais exceções. A área usuária tenta executar uma tarefa conhecida com uma amostra fictícia. Sem evidência dos dois lados, mantenha a pendência e indique o responsável pelo reteste.
+
+**Exemplo fictício:** a equipe técnica abre o histórico do dossiê DOC-031, mas a equipe compradora encontra apenas a versão mais recente e não consegue comparar com a versão aprovada no pedido. Registre separadamente “arquivos recuperados” e “fluxo operacional pendente”. Antes de concluir o teste, confirme qual versão a tarefa exige, corrija em ambiente isolado e peça uma nova verificação. Evite anexar dados reais de clientes à evidência de homologação.
+
+Campos propostos para o registro interno: cenário e ambiente; resultado técnico; resultado da tarefa da área; pendência; responsável; data e evidência do reteste; mudança no roteiro. Não é formulário oficial nem regra nova. Contexto: [notícia da ANPD de 28/12](https://www.gov.br/anpd/pt-br/assuntos/noticias/em-meio-ao-aumento-de-incidentes-de-seguranca-anpd-publica-radar-tecnologico-sobre-ataques-ciberneticos), que distingue cópias testadas de processos de resposta e continuidade. Não prometer serviço de recuperação emergencial.
+
+**Variação inédita para revisão futura, não enviada:**
+- Instagram: “O arquivo voltou. O trabalho voltou também? Registre o teste técnico e peça à área usuária que execute uma tarefa conhecida antes de fechar a pendência.”
+- LinkedIn: “Um teste de recuperação pode devolver todos os PDFs e ainda falhar no fluxo operacional. No exemplo fictício, os arquivos abrem, mas a equipe compradora não encontra a versão aprovada. Separe o resultado do restauro do aceite da área e registre o reteste.”
+- Google Business: “No teste de recuperação do acervo, confira os arquivos e peça à equipe usuária que repita uma tarefa com a amostra. Conheça a consultoria LGPD da Arquindex.” Botão candidato: Saiba mais.
+
+Briefs distintos, sem arte: IG arquivo físico e cartões “Arquivo voltou?”/“Fluxo voltou?”; LI mesa de homologação com checklist de duas áreas; GBP estação documental com sequência Recuperar → Usar → Registrar. Azul-marinho, branco e azul elétrico; logo oficial e visual em celular a verificar. URLs, prévia, mídia final e aprovação específica pendentes.
