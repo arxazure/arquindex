@@ -1,0 +1,38 @@
+# Rodada de 31/12/2026 — noite — DPO, LGPD e Capture
+
+Seis destinos verificados: 5 HTTP 200, sendo 4 com canonical própria; a rota candidata de LGPD devolveu 404. Zero alterações de produção, zero envios a buscadores e zero posts nesta rodada.
+
+[Workflow](https://github.com/arxazure/arquindex/actions/runs/53056487926) · commit `e1a7a480087786f14a342627f0dbe40bd1f1b108` · [evidência JSON](https://github.com/arxazure/arquindex/actions/runs/53056487926/artifacts/18367212946) · `sha256:a19403384070fc89a03867eaf2100c02afdea6f5253ab2fc3b7ebb9c5a973aa5`.
+
+| Página | Rede / HTTP | Canonical / og:url | Robots/sitemap raiz | Mobile; desktop (viewport/conteúdo) | Links internos/proposta/UTM/formulários |
+|---|---|---|---|---|---|
+| [ARQ-094](https://vantagens-contratar-dpo-terceirizado-empresa.arquindex.com.br/) | DNS/TLS OK · 200 direto | própria / diverge | 200/200; URL encontrada | 390/390; 1440/1440 | 18/3/1/0 |
+| [ARQ-207](https://vantagens-contratar-dpo-terceirizado.arquindex.com.br/) | DNS/TLS OK · 200 direto | própria / diverge | 200/200; URL não encontrada | 390/390; 1440/1440 | 18/1/0/0 |
+| [ARQ-212](https://www.arquindex.com.br/lgpd-consultoria.html) | DNS/TLS OK · 200 direto | própria / ausente | 200/200; URL não encontrada | 390/390; 1440/1440 | 62/5/0/0 |
+| [ARQ-045](https://www.arquindex.com.br/consultoria-lgpd-belo-horizonte.html) | DNS/TLS OK · 200 direto | própria / ausente | 200/200; URL não encontrada | 390/390; 1440/1440 | 5/0/0/0 |
+| [LGPD-DESTINO](https://www.arquindex.com.br/solucoes/consultoria-lgpd) | DNS/TLS OK · 404 direto | ausente / ausente | 200/200; URL não encontrada | 390/595; 1440/1440 | 0/0/0/0 |
+| [CAPTURE-PUBLICO](https://arquindex-captura-online.arquindex-ex-2480.chatgpt.site/) | DNS/TLS OK · 200 direto | ausente / ausente | 404/404; URL não encontrada | 390/390; 1440/1440 | 6/0/0/8 |
+
+- **ARQ-094** — title: DPO Terceirizado: Contrato, Rotina e Indicadores | Arquindex · H1: Quando contratar DPO terceirizado e o que definir no contrato · description: Veja como definir papel, canais, demandas de titulares, incidentes, responsáveis, limites, frequência e indicadores ao contratar DPO terceirizado. · meta robots: index,follow,max-image-preview:large.
+- **ARQ-207** — title: Vantagens Contratar Dpo Terceirizado | consultoria LGPD e DPO as a Service em Belo Horizonte | Arquindex · H1: consultoria LGPD e DPO as a Service em Belo Horizonte para empresas. · description: Entenda como a Arquindex aplica consultoria LGPD e DPO as a Service em Belo Horizonte para empresas, com foco em rastreabilidade, produtividade, LGPD, organização documental e acesso rápido à informação. · meta robots: index,follow,max-image-preview:large.
+- **ARQ-212** — title: Consultoria de Adequação LGPD em Belo Horizonte | Arquindex · H1: Consultoria de adequação LGPD para empresas · description: Consultoria LGPD com diagnóstico, mapa de dados, prioridades, políticas e plano de adequação. Projeto dimensionado ao porte e risco da empresa. · meta robots: index,follow,max-image-preview:large.
+- **ARQ-045** — title: Consultoria LGPD em BH: Diagnóstico e Adequação | Arquindex · H1: Consultoria LGPD em Belo Horizonte: diagnóstico que vira plano de ação · description: Consultoria LGPD em Belo Horizonte: inventário de dados, riscos, contratos, direitos dos titulares e plano de adequação. Solicite uma avaliação à Arquindex. · meta robots: index,follow,max-image-preview:large.
+- **LGPD-DESTINO** — title: 404 Not Found · H1: 404 · description: ausente · meta robots: ausente.
+- **CAPTURE-PUBLICO** — title: Arquindex Capture · H1: Do papel ao destino certo. · description: Digitalização, revisão e indexação documental Arquindex. · meta robots: ausente.
+
+### Decisões por URL
+
+- **ARQ-094 e ARQ-207:** Jaccard de sequências de cinco palavras no texto principal: **99,2%**, incluindo corpo institucional repetido; não é métrica de ranking. O title da ARQ-094 distingue contrato, rotina e indicadores, mas os títulos de seção observados são quase iguais. Usar o checklist de ARQ-094 como referência, sem duplicar a matriz; antes de pôr link em ARQ-207, localizar o bloco no fonte e verificar se a navegação faz sentido. Ambas têm `og:url` para `https://www.arquindex.com.br/index-seo.html` apesar da canonical própria. Sem alteração de canonical ou redirect. Valores e certificações exibidos no site não foram verificados nem usados no rascunho.
+- **ARQ-212:** manter a URL 200, inclusive como destino do lote social encerrado; `/solucoes/consultoria-lgpd` retornou **404 sem redirect**. Não reativar 301 antes de destino aprovado, funcional e testado. Vincular ao [histórico #185](https://github.com/arxazure/arquindex/issues/185).
+- **ARQ-045:** HTTP 200 e autocanônica, WhatsApp e navegação detectados; logo Arquindex não detectado pelo teste de imagem e nenhum link reconhecido pelo filtro de rota de proposta. Confirmar logo, CTA e identidade visual com renderização completa antes de editar.
+- **Capture:** metadados nativos confirmam Cloudflare, projeto ativo, versão mais recente 22, com URL pública registrada. O conector não retornou papel de edição nem preview; nenhum checkout/backup restaurável verificado. Raiz HTTP 200 sem canonical, robots/sitemap 404, oito tags de formulário; sem interação com formulários, rotas internas ou dados de clientes. Consequência: não editar nem publicar. Contagem de tags não verifica fluxo comercial nem permissões.
+- **Inventário:** nenhum novo host do conjunto de 56 foi rechecado à noite; conservar [amostra da tarde](./rodada-20261231-tarde-rh-databooks.md) e [linha de base](./rodada-20261207-manha-inventario56-fechamento.md). Sem alterações DNS ou hospedagem.
+
+O layout foi medido em Chromium sem imagens, fontes ou mídia: não é revisão visual completa do rodapé, marca, botão flutuante ou validação de eventos de lead. Links/UTM/formulários são contagens do HTML; nenhum envio. A ausência no sitemap raiz não exclui sitemap alternativo nem atesta indexação. LiteSpeed nas páginas em domínio Arquindex não confirma origem FTP por URL. [Pendência HomeHost #28](https://github.com/arxazure/arquindex/issues/28) aberta; não comprovados escrita autorizada para cada raiz, preview e restauração. Sem deploy ou submit; ARQ-007/099 preservadas.
+
+### Editorial e fechamento social
+
+- [Rascunho DPO com fonte da ANPD e três versões](./rascunho-dpo-teste-contingencia-20261231.md) · commit `057cb00a34c2f3618dc9dc83ba55c7b72642fef4`. Um teste de continuidade com dados fictícios, sem afirmação de conformidade, preço ou cliente. Texto proposto para ARQ-207 existente; revisão institucional, arte e aprovação exata pendentes.
+- [Planejamento até 07/01](./fila-editorial-20261229-20270104.md) · commit `7bf72f2b895c5fe30f2a0e24e5ae7010fcc169dd`. Temas, textos parciais e briefs, não sete dias de peças prontas.
+- [Lote ARQ-207](./revisao-social-20261219-manha.md) e [lote de 26/12](./publicacao-social-lote-20261226-noite.md) já conciliados. A divergência dos nomes UTM no LinkedIn ARQ-207 continua registrada; publicação preservada. ARQ-224/225 não reabertas. Não identificado novo envio elegível nos registros consultados; nenhuma tentativa de recuperação sem falha transitória documentada. Nenhuma geração Canva repetida após quota conhecida; disponibilidade de escrita dos canais não novamente exercitada, e nenhuma aprovação inferida. Nenhuma revisão privada enviada enquanto faltarem artes finais.
+- **31/12, rodadas registradas:** Instagram **0 novos confirmados**; LinkedIn **0 novos confirmados**; Google Business **0 novos confirmados**. Trata-se apenas dos registros da rotina, não de auditoria de posts manuais. Não compensar com duplicatas na próxima janela.
